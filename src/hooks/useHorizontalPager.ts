@@ -207,7 +207,16 @@ export function useHorizontalPager(
       );
     };
 
+    /* ---- Touch handling ----
+       Horizontal swipes turn pages directly.
+       Vertical swipes at scroll boundaries use a two-tap gate:
+       first swipe at edge = absorbed, second swipe = page turn. */
     let tStartX = 0, tStartY = 0, tActive = false, tDragging = false;
+    let tVerticalAtEdge = false;
+    let tEdgeDirection: 'down' | 'up' = 'down';
+    let tEdgeTimestamp = 0;
+    const T_EDGE_WINDOW = 1200;
+
     const onTouchStart = (e: TouchEvent) => {
       tStartX = e.touches[0].clientX;
       tStartY = e.touches[0].clientY;
@@ -226,11 +235,37 @@ export function useHorizontalPager(
     const onTouchEnd = (e: TouchEvent) => {
       if (!tActive) return;
       tActive = false;
-      if (!tDragging) return;
-      const dx = tStartX - (e.changedTouches[0]?.clientX ?? tStartX);
+
+      const endX = e.changedTouches[0]?.clientX ?? tStartX;
+      const endY = e.changedTouches[0]?.clientY ?? tStartY;
+      const dx = tStartX - endX;
+      const dy = tStartY - endY;
       const rounded = Math.round(progressRef.current);
-      if (dx > 50) animateTo(rounded + 1);
-      else if (dx < -50) animateTo(rounded - 1);
+
+      if (tDragging) {
+        if (dx > 50) animateTo(rounded + 1);
+        else if (dx < -50) animateTo(rounded - 1);
+        tVerticalAtEdge = false;
+        return;
+      }
+
+      const isVertical = Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 30;
+      if (!isVertical) return;
+
+      const direction: 'down' | 'up' = dy > 0 ? 'down' : 'up';
+      const atEdge = !canScrollContent(direction);
+      if (!atEdge) { tVerticalAtEdge = false; return; }
+
+      const now = Date.now();
+      if (tVerticalAtEdge && tEdgeDirection === direction && (now - tEdgeTimestamp) < T_EDGE_WINDOW) {
+        if (direction === 'down') animateTo(rounded + 1);
+        else animateTo(rounded - 1);
+        tVerticalAtEdge = false;
+      } else {
+        tVerticalAtEdge = true;
+        tEdgeDirection = direction;
+        tEdgeTimestamp = now;
+      }
     };
 
     const onKey = (e: KeyboardEvent) => {

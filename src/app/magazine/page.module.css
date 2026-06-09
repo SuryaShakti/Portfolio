@@ -4552,4 +4552,101 @@
   .ixGridHead span:nth-child(4),
   .ixGridSection span:nth-child(4),
   .ixPp { display: none; }
+
+  /* ---- Project 1 (p1) mobile ---- */
+  .p1Hero { grid-template-columns: 1fr; min-height: auto; }
+  .p1HeroText { padding: 20px 5vw; }
+  .p1HeroPhoto { min-height: 50vh; border-left: none; border-top: 1.5px solid var(--m-ink); }
+  .p1Inset { width: 140px; top: 8%; right: 3%; }
+  .p1Hed { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
+  .p1Stats { grid-template-columns: repeat(2, 1fr); }
+  .p1Bleed { height: 30vh; min-height: 200px; }
+  .p1AvHost { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .p1AvPills { flex-wrap: wrap; }
+  .p1AvConns { padding: 0 5%; }
+  .p1AvRemotes { grid-template-columns: 1fr !important; }
+  .p1ShowRow, .p1ShowRowRev .p1ShowImg, .p1ShowRowRev .p1ShowText { grid-template-columns: 1fr; }
+  .p1ShowRow { grid-template-columns: 1fr !important; }
+  .p1ShowImg { min-height: 240px; border-right: none !important; border-left: none !important; border-bottom: 1px solid var(--m-ink); order: 0 !important; }
+  .p1ShowText { order: 1 !important; }
+  .p1FlowPipe { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .p1FlowArrow { width: 24px; }
+  .p1FlowIcon { width: 56px; height: 56px; font-size: 20px; }
+  .p1Mosaic { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+  .p1MosaicSpan { grid-row: auto !important; }
+  .p1Mosaic figure { min-height: 160px; }
+  .p1BA { grid-template-columns: 1fr !important; }
+  .p1Before { border-right: none; border-bottom: 1.5px solid var(--m-ink); }
+  .p1ClosingPhoto { height: 25vh; min-height: 180px; }
+  .p1FactsStrip { grid-template-columns: 1fr 1fr !important; }
+
+  /* ---- Project 2 (p2) mobile ---- */
+  .p2Hero { grid-template-columns: 1fr; min-height: auto; }
+  .p2HeroText { padding: 20px 5vw; }
+  .p2HeroPhoto { min-height: 50vh; border-left: none; border-top: 1.5px solid rgba(237,230,214,0.1); }
+  .p2Inset { width: 140px; top: 8%; right: 3%; }
+  .p2Hed { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
+  .p2Stats { grid-template-columns: repeat(2, 1fr); }
+  .p2Bleed { height: 30vh; min-height: 200px; }
+  .p2PipeFlow { grid-template-columns: 1fr 1fr !important; }
+  .p2PipeStepArrow { display: none; }
+  .p2ShowRow { grid-template-columns: 1fr !important; }
+  .p2ShowRowRev .p2ShowImg { order: 0 !important; border-left: none !important; }
+  .p2ShowRowRev .p2ShowText { order: 1 !important; }
+  .p2ShowImg { min-height: 240px; border-right: none !important; border-bottom: 1px solid rgba(237,230,214,0.08); }
+  .p2AIGrid, .p2AIGrid2 { grid-template-columns: 1fr !important; }
+  .p2PubGrid { grid-template-columns: repeat(2, 1fr) !important; }
+  .p2Mosaic { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+  .p2MosaicSpan { grid-row: auto !important; }
+  .p2Mosaic figure { min-height: 160px; }
+  .p2Stack { grid-template-columns: 1fr !important; }
+  .p2StackArch { border-right: none; border-bottom: 1.5px solid rgba(237,230,214,0.1); }
+  .p2ClosingPhoto { height: 25vh; min-height: 180px; }
+  .p2FactsStrip { grid-template-columns: 1fr 1fr !important; }
+
+  /* ---- Project 3 (p3) mobile ---- */
+  .p3Hero { grid-template-columns: 1fr; min-height: auto; }
+  .p3HeroText { padding: 20px 5vw; }
+  .p3HeroPhoto { min-height: 50vh; border-left: none; border-top: 1.5px solid var(--m-ink); }
+  .p3Inset { width: 140px; top: 8%; right: 3%; }
+  .p3Hed { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
+  .p3Stats { grid-template-columns: repeat(2, 1fr); }
+  .p3Bleed { height: 30vh; min-height: 200px; }
+  .p3WidgetGrid { grid-template-columns: 1fr 1fr !important; }
+  .p3Sports { grid-template-columns: 1fr 1fr !important; }
+  .p3ShowRow { grid-template-columns: 1fr !important; }
+  .p3ShowRowRev .p3ShowImg { order: 0 !important; border-left: none !important; }
+  .p3ShowRowRev .p3ShowText { order: 1 !important; }
+  .p3ShowImg { min-height: 240px; border-right: none !important; border-bottom: 1px solid var(--m-ink); }
+  .p3FlowPipe { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .p3FlowArrow { width: 24px; }
+  .p3FlowIcon { width: 56px; height: 56px; font-size: 20px; }
+  .p3Mosaic { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+  .p3MosaicSpan { grid-row: auto !important; }
+  .p3Mosaic figure { min-height: 160px; }
+  .p3ClosingPhoto { height: 25vh; min-height: 180px; }
+  .p3FactsStrip { grid-template-columns: 1fr 1fr !important; }
+
+  /* ---- Project 4 (p4) mobile ---- */
+  .p4Hero { grid-template-columns: 1fr; min-height: auto; }
+  .p4HeroText { padding: 20px 5vw; }
+  .p4HeroPhoto { min-height: 50vh; border-left: none; border-top: 1.5px solid var(--m-ink); }
+  .p4Inset { width: 140px; top: 8%; right: 3%; }
+  .p4Hed { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
+  .p4Stats { grid-template-columns: repeat(2, 1fr); }
+  .p4Bleed { height: 30vh; min-height: 200px; }
+  .p4WidgetGrid { grid-template-columns: 1fr 1fr !important; }
+  .p4Sports { grid-template-columns: 1fr 1fr !important; }
+  .p4ShowRow { grid-template-columns: 1fr !important; }
+  .p4ShowRowRev .p4ShowImg { order: 0 !important; border-left: none !important; }
+  .p4ShowRowRev .p4ShowText { order: 1 !important; }
+  .p4ShowImg { min-height: 240px; border-right: none !important; border-bottom: 1px solid var(--m-ink); }
+  .p4FlowPipe { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .p4FlowArrow { width: 24px; }
+  .p4FlowIcon { width: 56px; height: 56px; font-size: 20px; }
+  .p4Mosaic { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+  .p4MosaicSpan { grid-row: auto !important; }
+  .p4Mosaic figure { min-height: 160px; }
+  .p4ClosingPhoto { height: 25vh; min-height: 180px; }
+  .p4FactsStrip { grid-template-columns: 1fr 1fr !important; }
 }
