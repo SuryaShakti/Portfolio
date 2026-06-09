@@ -1,0 +1,176 @@
+/* ZshPanel — boot sequence output
+   Classes prefixed :global() are injected by useBootSequence via DOM manipulation.
+   They must not be scoped by CSS Modules. */
+
+.stream {
+  /* container for the boot sequence DOM nodes */
+}
+
+/* ---- Terminal line tokens ---- */
+:global(.term-line) {
+  white-space: pre-wrap;
+}
+
+:global(.term-line .prompt) {
+  color: var(--t-prompt);
+}
+
+:global(.term-line .user) {
+  color: var(--t-green);
+}
+
+:global(.term-line .host) {
+  color: var(--t-purple);
+}
+
+:global(.term-line .path) {
+  color: var(--t-orange);
+}
+
+:global(.term-line .cmd) {
+  color: var(--t-ink);
+}
+
+:global(.term-line .flag) {
+  color: var(--t-red);
+}
+
+:global(.term-line .string) {
+  color: var(--t-yellow);
+}
+
+:global(.term-line .comment) {
+  color: var(--t-ink-sub);
+}
+
+:global(.term-line .key) {
+  color: var(--t-cyan);
+}
+
+:global(.term-line .ok) {
+  color: var(--t-green);
+}
+
+:global(.dim) {
+  color: var(--t-ink-sub);
+}
+
+/* ---- Blinking caret ---- */
+:global(.caret) {
+  display: inline-block;
+  width: 9px;
+  height: 1em;
+  background: var(--t-ink);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- ASCII art banner ---- */
+:global(.term-ascii) {
+  color: var(--t-accent);
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Segoe UI Mono', Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.15;
+  margin: 10px 0 18px;
+  white-space: pre;
+  opacity: 0.95;
+}
+
+/* ---- KV table (key/value grid) ---- */
+:global(.kv-table) {
+  margin: 6px 0 18px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 22px;
+  font-size: 13px;
+}
+
+:global(.kv-table .k) {
+  color: var(--t-ink-sub);
+}
+
+:global(.kv-table .v) {
+  color: var(--t-ink);
+}
+
+:global(.kv-table .v.accent) {
+  color: var(--t-accent);
+}
+
+:global(.kv-table .v.cyan) {
+  color: var(--t-cyan);
+}
+
+:global(.kv-table .v.orange) {
+  color: var(--t-orange);
+}
+
+/* ---- Hero title (Instrument Sans) ---- */
+:global(.term-hero-title) {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  font-size: var(--type-t-hero);
+  line-height: 0.98;
+  color: var(--t-ink);
+  margin: 10px 0 8px;
+  text-wrap: balance;
+}
+
+:global(.term-hero-title .serif) {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--t-accent);
+}
+
+:global(.term-hero-title .vermillion) {
+  color: var(--t-accent);
+}
+
+/* ---- Hero sub (deck) ---- */
+:global(.term-hero-sub) {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--type-t-sub);
+  color: var(--t-ink-dim);
+  max-width: 62ch;
+  line-height: 1.55;
+  margin: 6px 0 22px;
+}
+
+/* ---- Hint bar ---- */
+:global(.term-hint) {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--t-line);
+  font-size: 12px;
+  color: var(--t-ink-sub);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+:global(.term-hint kbd) {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--t-line);
+  color: var(--t-ink);
+}
+
+/* ---- Mobile: scale ASCII art ---- */
+@media (max-width: 480px) {
+  :global(.term-ascii) {
+    font-size: clamp(5px, 2.2vw, 10.5px);
+  }
+}

@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Design Tokens — Surya Shakti Portfolio
+   Source of truth for all colors, typography scales, spacing, and easing.
+   Three palettes: terminal (Tokyo Night), magazine (warm editorial), loader.
+   All type and spacing values are fluid (clamp-based).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     TERMINAL PALETTE — Tokyo Night-inspired
+     Used by: index (terminal landing page)
+     ------------------------------------------------------------------ */
+  --t-bg:       #0a0b0d;
+  --t-bg-1:     #0f1013;
+  --t-bg-2:     #14161a;
+  --t-ink:      #E6E7E9;
+  --t-ink-dim:  #8E9199;
+  --t-ink-sub:  #5C5F66;
+  --t-line:     rgba(255, 255, 255, 0.08);
+  --t-line-2:   rgba(255, 255, 255, 0.14);
+
+  --t-green:    #9ECE6A;
+  --t-cyan:     #7DCFFF;
+  --t-blue:     #7AA2F7;
+  --t-purple:   #BB9AF7;
+  --t-orange:   #FF9E64;
+  --t-red:      #F7768E;
+  --t-yellow:   #E0AF68;
+
+  --t-accent:   var(--t-green);
+  --t-prompt:   var(--t-cyan);
+
+  /* ------------------------------------------------------------------
+     MAGAZINE PALETTE — Warm editorial
+     Used by: magazine (12-spread horizontal pager)
+     ------------------------------------------------------------------ */
+  --m-paper:    #EDE6D6;
+  --m-paper-2:  #E4DBC8;
+  --m-paper-3:  #D7CCB4;
+  --m-ink:      #141210;
+  --m-ink-2:    #221F1B;
+  --m-ink-soft: #3B362E;
+  --m-ink-dim:  #56504A;
+  --m-ink-sub:  #857E72;
+  --m-rule:     rgba(20, 18, 16, 0.22);
+  --m-rule-2:   rgba(20, 18, 16, 0.10);
+
+  --m-red:      #D9411E;
+  --m-red-deep: #8A1F0F;
+  --m-red-wash: rgba(217, 65, 30, 0.08);
+
+  /* ------------------------------------------------------------------
+     LOADER PALETTE
+     Used by: loader transition page
+     ------------------------------------------------------------------ */
+  --l-bg:       #08090B;
+  --l-fg:       #E6E7E9;
+  --l-dim:      #6B6E75;
+  --l-sub:      #8E9199;
+  --l-rule:     rgba(255, 255, 255, 0.08);
+
+  /* ------------------------------------------------------------------
+     SHARED ACCENT — the single thread across all three experiences
+     ------------------------------------------------------------------ */
+  --accent:     #E04A2F;
+
+  /* ------------------------------------------------------------------
+     EASING
+     ------------------------------------------------------------------ */
+  --ease:       cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-paper: cubic-bezier(0.65, 0.01, 0.3, 1);
+
+  /* ------------------------------------------------------------------
+     FLUID TYPE SCALE
+     Based on a 320px–1600px viewport range.
+     Named by role, not by pixel size.
+     ------------------------------------------------------------------ */
+
+  /* Terminal type */
+  --type-t-hero:       clamp(2.5rem, 1.25rem + 5vw, 4.75rem);    /* 40–76px */
+  --type-t-section:    clamp(2.5rem, 1.2rem + 5.2vw, 4.75rem);   /* 40–76px */
+  --type-t-contact:    clamp(2.75rem, 1rem + 6vw, 5.75rem);      /* 44–92px */
+  --type-t-quote:      clamp(1.75rem, 1rem + 3vw, 2.625rem);     /* 28–42px */
+  --type-t-case:       1.875rem;                                   /* 30px */
+  --type-t-timeline:   1.375rem;                                   /* 22px */
+  --type-t-sub:        clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem); /* 15–17px */
+  --type-t-body:       0.875rem;                                   /* 14px */
+  --type-t-mono:       0.8125rem;                                  /* 13px */
+  --type-t-label:      0.6875rem;                                  /* 11px */
+  --type-t-micro:      0.625rem;                                   /* 10px */
+
+  /* Magazine type */
+  --type-m-cover:      clamp(3.75rem, 1.5rem + 7.5vw, 7.5rem);   /* 60–120px */
+  --type-m-monogram:   clamp(25rem, 10rem + 54vw, 51.25rem);      /* 400–820px */
+  --type-m-monogram-it:clamp(23.75rem, 9rem + 48vw, 45rem);       /* 380–720px */
+  --type-m-proj-num:   clamp(31.25rem, 8rem + 72vw, 68.75rem);    /* 500–1100px */
+  --type-m-about-hed:  clamp(4rem, 1rem + 8.4vw, 8.75rem);        /* 64–140px */
+  --type-m-art-hed:    clamp(3.75rem, 0.75rem + 7.8vw, 8.125rem); /* 60–130px */
+  --type-m-proj-hed:   clamp(2.75rem, 1rem + 5.4vw, 5.25rem);     /* 44–84px */
+  --type-m-skills-hed: clamp(2.5rem, 0.8rem + 5.2vw, 5.25rem);    /* 40–84px */
+  --type-m-close-hed:  clamp(3rem, 1rem + 5.4vw, 5.75rem);        /* 48–92px */
+  --type-m-close-closer:clamp(2.75rem, 0.8rem + 5.2vw, 5.25rem);  /* 44–84px */
+  --type-m-ix-big:     clamp(2.75rem, 0.8rem + 6.4vw, 6.5rem);    /* 44–104px */
+  --type-m-drop-about: clamp(8.75rem, 3rem + 14vw, 13.75rem);     /* 140–220px */
+  --type-m-drop-art:   clamp(7.5rem, 2rem + 12vw, 11.25rem);      /* 120–180px */
+  --type-m-mast-title: clamp(1.375rem, 0.8rem + 2.2vw, 2rem);     /* 22–32px */
+  --type-m-mask-word:  clamp(3.75rem, 1rem + 11vw, 10rem);         /* 60–160px */
+  --type-m-sell:       clamp(1.125rem, 0.875rem + 0.6vw, 1.5rem);  /* 18–24px */
+  --type-m-dek:        1.0625rem;                                   /* 17px */
+  --type-m-body:       0.875rem;                                    /* 14px */
+  --type-m-body-lead:  1.0625rem;                                   /* 17px */
+  --type-m-kicker:     0.65625rem;                                  /* 10.5px */
+  --type-m-label:      0.6875rem;                                   /* 11px */
+  --type-m-micro:      0.59375rem;                                  /* 9.5px */
+
+  /* Loader type */
+  --type-l-wipe:       clamp(5rem, 2rem + 14vw, 13.75rem);         /* 80–220px */
+  --type-l-body:       0.8125rem;                                   /* 13px */
+  --type-l-label:      0.6875rem;                                   /* 11px */
+  --type-l-tag:        0.625rem;                                    /* 10px */
+
+  /* Skills specimen tiers */
+  --type-s-display:    clamp(1.375rem, 0.75rem + 2.6vw, 2.5rem);   /* 22–40px */
+  --type-s-display-it: clamp(1.375rem, 0.7rem + 2.5vw, 2.375rem);  /* 22–38px */
+  --type-s-mid:        clamp(1.125rem, 0.75rem + 1.9vw, 1.75rem);  /* 18–28px */
+  --type-s-outline:    clamp(1.25rem, 0.7rem + 2.2vw, 2rem);       /* 20–32px */
+  --type-s-outline-red:clamp(1.125rem, 0.7rem + 2vw, 1.875rem);    /* 18–30px */
+  --type-s-reverse:    clamp(0.875rem, 0.6rem + 1.5vw, 1.375rem);  /* 14–22px */
+  --type-s-quiet:      clamp(0.6875rem, 0.5rem + 1.05vw, 0.9375rem);/* 11–15px */
+  --type-s-small-it:   clamp(0.8125rem, 0.6rem + 1.25vw, 1.1875rem);/* 13–19px */
+  --type-s-sans-caps:  clamp(0.6875rem, 0.5rem + 0.95vw, 0.9375rem);/* 11–15px */
+  --type-s-mono:       clamp(0.625rem, 0.475rem + 0.8vw, 0.8125rem);/* 10–13px */
+  --type-s-stamp:      clamp(0.625rem, 0.475rem + 0.85vw, 0.8125rem);/* 10–13px */
+  --type-s-spec-num:   clamp(1.625rem, 1rem + 2.6vw, 2.625rem);    /* 26–42px */
+
+  /* Overlay numerals on project heroes */
+  --type-m-overlay-num:clamp(7.5rem, 3rem + 16vw, 16.25rem);       /* 120–260px */
+
+  /* Folio ghost numerals (behind content) */
+  --type-m-folio-ghost:clamp(23.75rem, 6rem + 48vw, 43.75rem);     /* 380–700px */
+  --type-m-qa-ghost:   clamp(18.75rem, 6rem + 38vw, 32.5rem);      /* 300–520px */
+
+  /* ------------------------------------------------------------------
+     FLUID SPACING SCALE
+     Fluid values clamp between 320px and 1600px viewport width.
+     Named by intent, not by pixel size.
+     ------------------------------------------------------------------ */
+  --space-xs:     clamp(0.25rem, 0.2rem + 0.15vw, 0.375rem);     /* 4–6px */
+  --space-sm:     clamp(0.5rem, 0.375rem + 0.3vw, 0.75rem);      /* 8–12px */
+  --space-md:     clamp(0.875rem, 0.625rem + 0.6vw, 1.375rem);   /* 14–22px */
+  --space-lg:     clamp(1.25rem, 0.75rem + 1.2vw, 2.25rem);      /* 20–36px */
+  --space-xl:     clamp(2rem, 1rem + 2.5vw, 4rem);               /* 32–64px */
+  --space-2xl:    clamp(3rem, 1.5rem + 4vw, 6rem);               /* 48–96px */
+  --space-3xl:    clamp(5rem, 2.5rem + 6vw, 8.75rem);            /* 80–140px */
+
+  /* Section padding (terminal editorial sections) */
+  --space-section: clamp(5rem, 3rem + 6vw, 8.75rem);             /* 80–140px */
+
+  /* Page gutter (horizontal padding inside spreads and sections) */
+  --gutter:       clamp(1rem, 0.5rem + 3vw, 6vw);
+
+  /* Chrome bar height (magazine fixed bars) */
+  --chrome-h:     48px;
+
+  /* Terminal window max-width */
+  --term-max-w:   min(68.75rem, 92vw);                            /* min(1100px, 92vw) */
+
+  /* Content max-width (terminal editorial sections) */
+  --content-max-w: 68.75rem;                                      /* 1100px */
+}

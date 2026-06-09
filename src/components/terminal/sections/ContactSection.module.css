@@ -1,0 +1,121 @@
+/* ContactSection — contact grid with terminal prompt */
+
+.section {
+  padding: var(--space-section) 24px 120px;
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  border-top: 1px solid var(--t-line);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Prompt line ---- */
+
+.prompt {
+  font-family: var(--font-mono);
+  font-size: var(--type-t-body);
+  color: var(--t-ink-dim);
+  margin-bottom: 36px;
+}
+
+.promptUser {
+  color: var(--t-prompt);
+}
+
+.promptPath {
+  color: var(--t-ink-dim);
+}
+
+.promptSymbol {
+  color: var(--t-purple);
+}
+
+.promptAccent {
+  color: var(--t-accent);
+}
+
+/* ---- Closer headline ---- */
+
+.closer {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--type-t-contact);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+  margin: 0 0 48px;
+  text-wrap: balance;
+}
+
+.closerSerif {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--t-accent);
+}
+
+/* ---- Contact grid ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border: 1px solid var(--t-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--t-ink);
+  text-decoration: none;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.link:hover {
+  background: rgba(158, 206, 106, 0.06);
+  border-color: rgba(158, 206, 106, 0.35);
+  transform: translateY(-1px);
+}
+
+.linkLabel {
+  font-size: var(--type-t-label);
+  color: var(--t-ink-sub);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.linkValue {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.linkArrow {
+  color: var(--t-ink-dim);
+  transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.link:hover .linkArrow {
+  color: var(--t-accent);
+  transform: translate(3px, -3px);
+}
+
+/* ---- Reveal ---- */
+
+
+
+/* ---- Responsive ---- */
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

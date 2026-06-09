@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design export — local build-time reference only
+/_design_export/
+
+# throwaway design explorations
+/explorations/

@@ -1,0 +1,13 @@
+/* FooterBar — simple footer line */
+
+.footer {
+  border-top: 1px solid var(--t-line);
+  padding: 24px;
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  font-size: var(--type-t-label);
+  color: var(--t-ink-sub);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}

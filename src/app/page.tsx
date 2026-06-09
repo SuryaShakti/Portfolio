@@ -1,65 +1,121 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useEffect, useCallback, useRef, useState } from 'react';
+import { TerminalWindow } from '@/components/terminal/TerminalWindow';
+import { ZshPanel } from '@/components/terminal/panels/ZshPanel';
+import { ReadmePanel } from '@/components/terminal/panels/ReadmePanel';
+import { ResumePanel } from '@/components/terminal/panels/ResumePanel';
+import { StatusBar } from '@/components/terminal/StatusBar';
+import { AboutSection } from '@/components/terminal/sections/AboutSection';
+import { WorkSection } from '@/components/terminal/sections/WorkSection';
+import { ExperienceSection } from '@/components/terminal/sections/ExperienceSection';
+import { ContactSection } from '@/components/terminal/sections/ContactSection';
+import { FooterBar } from '@/components/terminal/sections/FooterBar';
+import { MagazineCTA } from '@/components/shared/MagazineCTA';
+import { Breadcrumb } from '@/components/shared/Breadcrumb';
+import { useKonamiCode } from '@/hooks/useKonamiCode';
+import styles from './page.module.css';
+
+export default function TerminalPage() {
+  const [magicActive, setMagicActive] = useState(false);
+  const [magicHint, setMagicHint] = useState(false);
+  const hintTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const handleMagicTrigger = useCallback(() => {
+    setMagicActive(true);
+    setTimeout(() => {
+      window.location.href = '/loader?to=magazine';
+    }, 1000);
+  }, []);
+
+  const handlePartialMatch = useCallback(() => {
+    setMagicHint(true);
+    if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = setTimeout(() => setMagicHint(false), 2200);
+  }, []);
+
+  useKonamiCode('npm run magic', handleMagicTrigger, handlePartialMatch);
+
+  useEffect(() => {
+    const go: Record<string, string> = {
+      w: '#work',
+      e: '#experience',
+      c: '#contact',
+      a: '#about',
+      h: '#boot',
+      m: '#magazine-cta',
+    };
+
+    const handleKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+      const dest = go[e.key.toLowerCase()];
+      if (dest) {
+        document.querySelector(dest)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    window.addEventListener('keydown', handleKey);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' },
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Breadcrumb />
+
+      <main className={styles.root}>
+        <div id="boot">
+          <TerminalWindow
+            zshPanel={<ZshPanel />}
+            readmePanel={<ReadmePanel />}
+            resumePanel={<ResumePanel />}
+          />
+          <StatusBar />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <AboutSection />
+        <WorkSection />
+        <ExperienceSection />
+        <ContactSection />
+
+        <div id="magazine-cta">
+          <MagazineCTA />
         </div>
+
+        <FooterBar />
       </main>
-    </div>
+
+      {magicActive && (
+        <>
+          <div className={styles.magicPortal} />
+          <div className={styles.magicLabel}>magic.</div>
+        </>
+      )}
+
+      {magicHint && (
+        <div className={styles.magicHint}>
+          <span className={styles.magicHintPrompt}>$</span> type{' '}
+          <b className={styles.magicHintCmd}>npm run magic</b> ✦
+        </div>
+      )}
+    </>
   );
 }

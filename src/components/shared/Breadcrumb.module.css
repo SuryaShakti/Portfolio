@@ -1,0 +1,87 @@
+/* Breadcrumb — floating pill that tracks current section on scroll */
+
+.crumb {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(15, 16, 19, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--t-line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--t-ink-dim);
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.crumbVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.prompt {
+  color: var(--t-prompt);
+}
+
+.seg {
+  color: var(--t-ink);
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 12px;
+  background: var(--t-ink);
+  vertical-align: -1px;
+}
+
+/* ---- Resume download chip ---- */
+
+.pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 12px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid rgba(224, 74, 47, 0.35);
+  border-radius: 10px;
+  background: rgba(224, 74, 47, 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.pdf:hover {
+  background: rgba(224, 74, 47, 0.18);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pdf svg {
+  stroke: currentColor;
+  opacity: 0.9;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 720px) {
+  .pdfLabel {
+    display: none;
+  }
+
+  .pdf {
+    padding: 5px 7px;
+  }
+}

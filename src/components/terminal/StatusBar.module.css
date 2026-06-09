@@ -1,0 +1,30 @@
+/* StatusBar — availability strip under the terminal window */
+
+.status {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  width: var(--term-max-w);
+  margin: 24px auto 0;
+  font-size: 11px;
+  color: var(--t-ink-sub);
+  padding: 0 4px;
+}
+
+.seg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--t-green);
+  box-shadow: 0 0 8px var(--t-green);
+}
+
+.val {
+  color: var(--t-ink);
+}

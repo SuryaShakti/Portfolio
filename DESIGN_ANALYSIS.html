@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Design Analysis — Surya Shakti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ===== TOKENS ===== */
+    :root {
+      --paper: #EDE6D6;
+      --paper-deep: #E4DBC8;
+      --ink: #141210;
+      --ink-soft: #3B362E;
+      --ink-dim: #56504A;
+      --ink-sub: #857E72;
+      --red: #D9411E;
+      --red-deep: #8A1F0F;
+      --red-wash: rgba(217,65,30,0.07);
+      --rule: rgba(20,18,16,0.18);
+      --rule-light: rgba(20,18,16,0.08);
+
+      /* syntax */
+      --syn-bg: #0f1013;
+      --syn-fg: #E6E7E9;
+      --syn-green: #9ECE6A;
+      --syn-cyan: #7DCFFF;
+      --syn-blue: #7AA2F7;
+      --syn-purple: #BB9AF7;
+      --syn-orange: #FF9E64;
+      --syn-red: #F7768E;
+      --syn-yellow: #E0AF68;
+      --syn-comment: #565f89;
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Space Grotesk', system-ui, sans-serif;
+      --ff-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+      --sidebar-w: 280px;
+      --content-max: 860px;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(217,65,30,0.15);
+      color: var(--ink);
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      overflow-y: auto;
+      padding: 40px 24px 40px 28px;
+      border-right: 1px solid var(--rule);
+      background: var(--paper);
+      z-index: 100;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+    .sidebar__title {
+      font-family: var(--ff-display);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .sidebar__subtitle {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      margin-bottom: 28px;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li {
+      margin-bottom: 2px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 5px 10px;
+      font-family: var(--ff-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s var(--ease);
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover {
+      color: var(--ink);
+      background: var(--red-wash);
+      padding-left: 14px;
+    }
+
+    .toc-list a.active {
+      color: var(--red);
+      background: var(--red-wash);
+      font-weight: 600;
+    }
+
+    .toc-list .toc-h3 {
+      padding-left: 20px;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-sub);
+    }
+
+    .toc-list .toc-h3:hover {
+      padding-left: 24px;
+    }
+
+    .toc-list .toc-h3.active {
+      color: var(--red-deep);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: calc(var(--content-max) + 120px);
+      padding: 48px 60px 100px 60px;
+    }
+
+    /* ===== HEADER ===== */
+    .doc-header {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .doc-header h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .doc-header__meta {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+      line-height: 1.7;
+    }
+
+    .doc-header__meta strong {
+      color: var(--ink-dim);
+      font-weight: 600;
+    }
+
+    /* ===== HEADINGS ===== */
+    h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 64px;
+      margin-bottom: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      line-height: 1.2;
+    }
+
+    h2 .h2-rule {
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--red);
+      margin-top: 8px;
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-family: var(--ff-display);
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 40px;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    h4 {
+      font-family: var(--ff-body);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== TEXT ===== */
+    p {
+      margin-bottom: 14px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    .accent {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .highlight-block {
+      background: var(--red-wash);
+      border-left: 3px solid var(--red);
+      padding: 14px 18px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .highlight-block strong {
+      color: var(--red);
+    }
+
+    /* ===== LISTS ===== */
+    .content ul, .content ol {
+      margin-bottom: 16px;
+      padding-left: 22px;
+    }
+
+    .content li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .content li strong {
+      color: var(--ink);
+    }
+
+    .content li code {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      background: rgba(20,18,16,0.06);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: var(--red-deep);
+    }
+
+    /* ===== INLINE CODE ===== */
+    code {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      background: rgba(20,18,16,0.06);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: var(--red-deep);
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    pre {
+      background: var(--syn-bg);
+      color: var(--syn-fg);
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0 20px 0;
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    pre .lang-label {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* Syntax tokens */
+    .syn-kw { color: var(--syn-purple); }
+    .syn-fn { color: var(--syn-blue); }
+    .syn-str { color: var(--syn-green); }
+    .syn-cm { color: var(--syn-comment); font-style: italic; }
+    .syn-num { color: var(--syn-orange); }
+    .syn-op { color: var(--syn-cyan); }
+    .syn-var { color: var(--syn-cyan); }
+    .syn-prop { color: var(--syn-red); }
+    .syn-tag { color: var(--syn-red); }
+    .syn-cls { color: var(--syn-yellow); }
+    .syn-const { color: var(--syn-orange); }
+    .syn-punct { color: #9aa5ce; }
+
+    /* ===== TABLES ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px 0;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead {
+      background: rgba(20,18,16,0.04);
+    }
+
+    th {
+      font-family: var(--ff-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 2px solid var(--rule);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--rule-light);
+      color: var(--ink-soft);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    td code {
+      font-size: 12px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td { background: rgba(217,65,30,0.03); }
+
+    .status-rejected { color: var(--red); font-weight: 600; font-size: 11px; font-family: var(--ff-mono); }
+    .status-superseded { color: var(--ink-sub); font-weight: 500; font-size: 11px; font-family: var(--ff-mono); }
+    .status-design { color: var(--syn-blue); font-weight: 500; font-size: 11px; font-family: var(--ff-mono); }
+    .status-export { color: var(--ink-dim); font-weight: 500; font-size: 11px; font-family: var(--ff-mono); }
+    .status-assets { color: var(--ink-dim); font-weight: 500; font-size: 11px; font-family: var(--ff-mono); }
+    .status-scratch { color: var(--ink-sub); font-weight: 500; font-size: 11px; font-family: var(--ff-mono); }
+    .status-wrong { color: var(--red); font-weight: 600; font-size: 11px; font-family: var(--ff-mono); }
+
+    /* ===== COLOR SWATCHES ===== */
+    .color-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid rgba(0,0,0,0.1);
+      position: relative;
+      top: -1px;
+    }
+
+    .color-swatch--dark {
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .color-line {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 2px;
+    }
+
+    .color-line code {
+      background: none;
+      padding: 0;
+      color: var(--syn-fg);
+    }
+
+    /* ===== FLOW DIAGRAM ===== */
+    .flow-diagram {
+      background: var(--syn-bg);
+      color: var(--syn-fg);
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0 20px 0;
+      font-family: var(--ff-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      border: 1px solid rgba(255,255,255,0.06);
+      white-space: pre;
+    }
+
+    .flow-diagram .fl-file { color: var(--syn-green); }
+    .flow-diagram .fl-arrow { color: var(--syn-cyan); }
+    .flow-diagram .fl-action { color: var(--syn-yellow); }
+    .flow-diagram .fl-comment { color: var(--syn-comment); font-style: italic; }
+    .flow-diagram .fl-key { color: var(--syn-orange); }
+
+    /* ===== HR ===== */
+    hr {
+      border: none;
+      height: 1px;
+      background: var(--rule);
+      margin: 48px 0;
+    }
+
+    /* ===== ANIMATION CARD ===== */
+    .anim-card {
+      background: rgba(20,18,16,0.025);
+      border: 1px solid var(--rule-light);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .anim-card h4 {
+      margin-top: 0;
+      font-family: var(--ff-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anim-card h4 .anim-label {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-wash);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .anim-card .anim-what,
+    .anim-card .anim-how {
+      margin-bottom: 8px;
+    }
+
+    .anim-card .anim-what strong,
+    .anim-card .anim-how strong {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ===== FOLDER TREE ===== */
+    .folder-tree {
+      background: var(--syn-bg);
+      color: var(--syn-fg);
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0 20px 0;
+      font-family: var(--ff-mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .folder-tree .ft-dir { color: var(--syn-cyan); font-weight: 500; }
+    .folder-tree .ft-file { color: var(--syn-fg); }
+    .folder-tree .ft-comment { color: var(--syn-comment); font-style: italic; }
+
+    /* ===== PHASE CARDS ===== */
+    .phase-card {
+      border-left: 3px solid var(--red);
+      padding: 16px 20px 12px 20px;
+      margin: 20px 0;
+      background: rgba(217,65,30,0.03);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .phase-card h3 {
+      margin-top: 0;
+      font-family: var(--ff-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .phase-card ul {
+      margin-top: 8px;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+      z-index: 90;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+      background: var(--red);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: 60px;
+        overflow: hidden;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 20px;
+        z-index: 200;
+        transition: max-height 0.35s var(--ease);
+        background: var(--paper);
+      }
+
+      .sidebar.is-open {
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      }
+
+      .sidebar__toggle {
+        display: block;
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: none;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 4px 10px;
+        font-family: var(--ff-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+        cursor: pointer;
+      }
+
+      .sidebar__subtitle {
+        margin-bottom: 16px;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 80px 24px 60px 24px;
+      }
+    }
+
+    @media (min-width: 961px) {
+      .sidebar__toggle { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 80px 16px 60px 16px; }
+      pre { font-size: 11.5px; padding: 14px 16px; }
+      table { font-size: 12px; }
+      th, td { padding: 7px 10px; }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      .sidebar, .back-to-top { display: none !important; }
+      .content { margin-left: 0; max-width: 100%; padding: 20px; }
+      body { background: white; color: black; font-size: 11pt; }
+      h2 { break-before: page; }
+      pre { white-space: pre-wrap; word-break: break-all; border: 1px solid #ccc; }
+      .table-wrap { border: 1px solid #ccc; }
+      a { color: inherit; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ===== SIDEBAR / TOC ===== -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar__title">Design Analysis</div>
+      <div class="sidebar__subtitle">Portfolio &mdash; Surya Shakti</div>
+      <button class="sidebar__toggle" id="tocToggle" aria-label="Toggle table of contents">TOC</button>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#file-map">File Map</a></li>
+        <li><a href="#canonical-files" class="toc-h3">Canonical Files</a></li>
+        <li><a href="#rejected-files" class="toc-h3">Rejected / Orphaned</a></li>
+        <li><a href="#nav-flow">Navigation / Render Flow</a></li>
+        <li><a href="#entry-terminal-to-mag" class="toc-h3">Terminal &rarr; Magazine</a></li>
+        <li><a href="#entry-mag-to-terminal" class="toc-h3">Magazine &rarr; Terminal</a></li>
+        <li><a href="#loader-logic" class="toc-h3">What the Loader Does</a></li>
+        <li><a href="#color-system">Color System</a></li>
+        <li><a href="#terminal-palette" class="toc-h3">Terminal Palette</a></li>
+        <li><a href="#magazine-palette" class="toc-h3">Magazine Palette</a></li>
+        <li><a href="#loader-palette" class="toc-h3">Loader Palette</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#type-terminal" class="toc-h3">Terminal Fonts</a></li>
+        <li><a href="#type-magazine" class="toc-h3">Magazine Fonts</a></li>
+        <li><a href="#type-loader" class="toc-h3">Loader Fonts</a></li>
+        <li><a href="#animations">Animations &amp; Effects</a></li>
+        <li><a href="#magazine-spreads">Magazine Spread Structure</a></li>
+        <li><a href="#terminal-sections">Terminal Section Structure</a></li>
+        <li><a href="#nextjs-arch">Next.js Architecture</a></li>
+        <li><a href="#styling-strategy" class="toc-h3">Styling Strategy</a></li>
+        <li><a href="#component-structure" class="toc-h3">Component Structure</a></li>
+        <li><a href="#animation-approach" class="toc-h3">Animation Approach</a></li>
+        <li><a href="#folder-structure" class="toc-h3">Folder / File Structure</a></li>
+        <li><a href="#typescript-practices" class="toc-h3">TypeScript Practices</a></li>
+        <li><a href="#seo-a11y-perf" class="toc-h3">SEO / A11y / Perf</a></li>
+        <li><a href="#suggestions">Further Suggestions</a></li>
+        <li><a href="#phased-plan">Phased Implementation Plan</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="content" id="top">
+
+      <!-- HEADER -->
+      <header class="doc-header">
+        <h1>Portfolio Design Analysis</h1>
+        <div class="doc-header__meta">
+          <strong>Owner:</strong> Surya Shakti &mdash; Frontend Engineer (React, Next.js, TypeScript), 3+ years experience, based in Gurgaon, India.
+        </div>
+      </header>
+
+      <!-- CONCEPT -->
+      <p class="lead"><strong>Concept:</strong> A two-experience portfolio connected by a build-log transition. The deliberate contrast between a dark terminal aesthetic and a warm editorial magazine aesthetic <em>IS</em> the portfolio &mdash; it demonstrates creative range beyond engineering.</p>
+
+      <h4>The two experiences:</h4>
+      <ol>
+        <li><strong>Terminal experience</strong> (<code>index.html</code>) &mdash; A dark, IDE-themed landing page that boots like a zsh terminal. ASCII art types itself in, key-value stats fill a table, a hero title appears, then the user scrolls into long-form editorial sections (about, work, experience, contact). Three tabs in the terminal chrome: <code>zsh</code> (boot sequence), <code>README.md</code> (rendered markdown preview), <code>resume</code> (with .json / .pdf format toggle). Dark theme using Tokyo Night colors.</li>
+        <li><strong>Magazine experience</strong> (<code>magazine.html</code>) &mdash; &ldquo;Portfolio Issue No 02&rdquo;, a horizontal-scrolling 12-spread editorial magazine. Broadsheet editorial aesthetic with a type specimen skills page. Warm cream paper, deep ink, vermillion accent. Uses Playfair Display for display serif headlines, Space Grotesk for body, JetBrains Mono for meta labels.</li>
+        <li><strong>Loader transition</strong> (<code>loader.html</code>) &mdash; A fake <code>npm run build</code> log that plays between the two experiences. Reads <code>?to=magazine</code> or <code>?to=terminal</code> from the URL. Streams timestamped build steps, fills a progress bar, then triggers a full-screen curtain wipe. Cream wipe for magazine direction, dark wipe for terminal direction. Contains large serif word (&ldquo;Ready.&rdquo; / &ldquo;Welcome back.&rdquo;) in the wipe. ESC cancels.</li>
+      </ol>
+
+      <hr>
+
+      <!-- ===== FILE MAP ===== -->
+      <h2 id="file-map">File Map <span class="h2-rule"></span></h2>
+
+      <h3 id="canonical-files">Canonical Files (USED &mdash; carry these forward)</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Role</th><th>Loads CSS</th><th>Loads JS</th><th>Lines</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>portfolio-a/index.html</code></td>
+              <td>Terminal landing (entry point)</td>
+              <td><code>styles-a.css</code></td>
+              <td>Inline only &mdash; no external JS</td>
+              <td>~1023</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/magazine.html</code></td>
+              <td>Magazine (12 horizontal spreads)</td>
+              <td><code>magazine.css?v=24</code></td>
+              <td><code>magazine.js?v=6</code></td>
+              <td>~651</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/loader.html</code></td>
+              <td>Transition build-log + curtain wipe</td>
+              <td>Inline <code>&lt;style&gt;</code> only</td>
+              <td>Inline <code>&lt;script&gt;</code> only</td>
+              <td>~362</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/styles-a.css</code></td>
+              <td>Terminal + editorial section styles</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>~1204</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/magazine.css</code></td>
+              <td>Magazine broadsheet editorial styles</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>~1487</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/magazine.js</code></td>
+              <td>Horizontal pager (drag + snap + nav)</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>~179</td>
+            </tr>
+            <tr>
+              <td><code>portfolio-a/resume.pdf</code></td>
+              <td>One-page resume PDF</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>binary</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="rejected-files">Rejected / Orphaned Files (DO NOT carry forward)</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Why it exists</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>magazine-v1.html</code> / <code>magazine-v1.css</code></td>
+              <td>First magazine version &mdash; fictional &ldquo;Quiet Velocity&rdquo; editorial</td>
+              <td><span class="status-rejected">REJECTED &mdash; content rewritten</span></td>
+            </tr>
+            <tr>
+              <td><code>magazine-v2.html</code> / <code>magazine-v2.css</code></td>
+              <td>Intermediate backup before broadsheet rebuild</td>
+              <td><span class="status-superseded">SUPERSEDED</span></td>
+            </tr>
+            <tr>
+              <td><code>magazine-v3.html</code> / <code>magazine-v3.css</code></td>
+              <td>Intermediate backup before final fixes</td>
+              <td><span class="status-superseded">SUPERSEDED</span></td>
+            </tr>
+            <tr>
+              <td><code>Portfolio.html</code></td>
+              <td>Design canvas container (A/B/C comparison)</td>
+              <td><span class="status-design">DESIGN TOOL ONLY</span></td>
+            </tr>
+            <tr>
+              <td><code>design-canvas.jsx</code></td>
+              <td>React canvas component</td>
+              <td><span class="status-design">DESIGN TOOL ONLY</span></td>
+            </tr>
+            <tr>
+              <td><code>.design-canvas.state.json</code></td>
+              <td>Canvas state persistence</td>
+              <td><span class="status-design">DESIGN TOOL ONLY</span></td>
+            </tr>
+            <tr>
+              <td><code>styles.css</code></td>
+              <td>Old shared styles from early iteration</td>
+              <td><span class="status-superseded">SUPERSEDED</span></td>
+            </tr>
+            <tr>
+              <td><code>Surya Shakti - Terminal Portfolio.html</code></td>
+              <td>Standalone bundled export</td>
+              <td><span class="status-export">ONE-OFF EXPORT</span></td>
+            </tr>
+            <tr>
+              <td><code>components/*.jsx</code></td>
+              <td>Design canvas components (App, Hero, Work, etc.)</td>
+              <td><span class="status-design">DESIGN TOOL ONLY</span></td>
+            </tr>
+            <tr>
+              <td><code>uploads/*</code></td>
+              <td>Reference images and PDF resume copies</td>
+              <td><span class="status-assets">SOURCE ASSETS</span></td>
+            </tr>
+            <tr>
+              <td><code>scraps/*</code></td>
+              <td>Scratch/napkin files</td>
+              <td><span class="status-scratch">SCRATCH</span></td>
+            </tr>
+            <tr>
+              <td><code>CLAUDE_CODE_MASTER_PROMPT.md</code></td>
+              <td>Instructions for deploying as static HTML (NOT as Next.js)</td>
+              <td><span class="status-wrong">WRONG TARGET &mdash; we are building Next.js</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr>
+
+      <!-- ===== NAVIGATION / RENDER FLOW ===== -->
+      <h2 id="nav-flow">Navigation / Render Flow <span class="h2-rule"></span></h2>
+
+      <div class="flow-diagram"><span class="fl-file">index.html</span> <span class="fl-arrow">──</span><span class="fl-action">click "the maker.mag" tab</span><span class="fl-arrow">──&gt;</span> <span class="fl-file">loader.html?to=magazine</span> <span class="fl-arrow">──&gt;</span> <span class="fl-file">magazine.html</span>
+    <span class="fl-arrow">^</span>                                                                        <span class="fl-arrow">|</span>
+    <span class="fl-arrow">|</span>            <span class="fl-comment">(also: "Open the Magazine" CTA button)</span>                      <span class="fl-arrow">|</span>
+    <span class="fl-arrow">|</span>            <span class="fl-comment">(also: typing "npm run magic" on the terminal page)</span>         <span class="fl-arrow">|</span>
+    <span class="fl-arrow">|</span>                                                                        <span class="fl-arrow">|</span>
+    <span class="fl-arrow">└────────</span> <span class="fl-file">loader.html?to=terminal</span> <span class="fl-arrow">&lt;──</span> <span class="fl-action">"exit to terminal"</span> <span class="fl-arrow">───────────────┘</span>
+                                      <span class="fl-arrow">&lt;──</span> <span class="fl-action">brand link (SURYA SHAKTI)</span>
+                                      <span class="fl-arrow">&lt;──</span> <span class="fl-action">"return to terminal" link</span>
+                                      <span class="fl-arrow">&lt;──</span> <span class="fl-action">ESC key from magazine</span></div>
+
+      <h3 id="entry-terminal-to-mag">Entry points from terminal to magazine (3)</h3>
+      <ol>
+        <li>Tab in terminal chrome: <code>&lt;a class="term-tab term-tab--magic" href="loader.html?to=magazine"&gt;the maker.mag&lt;/a&gt;</code></li>
+        <li>CTA section above footer: <code>&lt;a class="mag-cta__btn" href="loader.html?to=magazine"&gt;Open the Magazine&lt;/a&gt;</code></li>
+        <li>Easter egg: typing <code>npm run magic</code> anywhere triggers an ink-portal transition, then navigates to <code>loader.html?to=magazine</code></li>
+      </ol>
+
+      <h3 id="entry-mag-to-terminal">Entry points from magazine to terminal (3)</h3>
+      <ol>
+        <li>Brand link (top-left): <code>&lt;a class="chrome__brand" href="loader.html?to=terminal"&gt;</code></li>
+        <li>Exit link (top-right): <code>&lt;a class="chrome__exit" href="loader.html?to=terminal"&gt;exit to terminal&lt;/a&gt;</code></li>
+        <li>Close section link: <code>&lt;a class="close__back" href="loader.html?to=terminal"&gt;return to terminal&lt;/a&gt;</code></li>
+      </ol>
+
+      <h3 id="loader-logic">What the loader does</h3>
+
+      <pre><code><span class="lang-label">js</span><span class="syn-kw">const</span> <span class="syn-var">to</span> <span class="syn-op">=</span> (<span class="syn-var">qs</span>.<span class="syn-fn">get</span>(<span class="syn-str">'to'</span>) <span class="syn-op">||</span> <span class="syn-str">'magazine'</span>).<span class="syn-fn">toLowerCase</span>();
+<span class="syn-kw">const</span> <span class="syn-var">dest</span> <span class="syn-op">=</span> <span class="syn-var">to</span> <span class="syn-op">===</span> <span class="syn-str">'terminal'</span> <span class="syn-op">?</span> <span class="syn-str">'index.html'</span> <span class="syn-op">:</span> <span class="syn-str">'magazine.html'</span>;</code></pre>
+
+      <ul>
+        <li><code>?to=magazine</code> &mdash; plays <code>npm run build:magazine</code> log, cream curtain wipe, <code>location.replace('magazine.html')</code></li>
+        <li><code>?to=terminal</code> &mdash; plays <code>exit && cd ~/portfolio</code> log, dark curtain wipe, <code>location.replace('index.html')</code></li>
+        <li>ESC during loader &mdash; <code>history.back()</code> or navigates to destination</li>
+      </ul>
+
+      <hr>
+
+      <!-- ===== COLOR SYSTEM ===== -->
+      <h2 id="color-system">Color System <span class="h2-rule"></span></h2>
+
+      <h3 id="terminal-palette">Terminal Palette (Tokyo Night-inspired)</h3>
+
+      <pre><code><span class="lang-label">css</span><span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#0a0b0d"></span><span class="syn-prop">--a-bg</span><span class="syn-punct">:</span>        <span class="syn-str">#0a0b0d</span>     <span class="syn-cm">// near-black canvas</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#0f1013"></span><span class="syn-prop">--a-bg-1</span><span class="syn-punct">:</span>      <span class="syn-str">#0f1013</span>     <span class="syn-cm">// terminal window background</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#14161a"></span><span class="syn-prop">--a-bg-2</span><span class="syn-punct">:</span>      <span class="syn-str">#14161a</span>     <span class="syn-cm">// elevated surfaces</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#E6E7E9"></span><span class="syn-prop">--a-ink</span><span class="syn-punct">:</span>       <span class="syn-str">#E6E7E9</span>     <span class="syn-cm">// primary text (off-white)</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#8E9199"></span><span class="syn-prop">--a-ink-dim</span><span class="syn-punct">:</span>   <span class="syn-str">#8E9199</span>     <span class="syn-cm">// secondary text</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#5C5F66"></span><span class="syn-prop">--a-ink-sub</span><span class="syn-punct">:</span>   <span class="syn-str">#5C5F66</span>     <span class="syn-cm">// tertiary text / labels</span></span>
+<span class="syn-prop">--a-line</span><span class="syn-punct">:</span>      <span class="syn-str">rgba(255,255,255,0.08)</span>   <span class="syn-cm">// borders</span>
+<span class="syn-prop">--a-line-2</span><span class="syn-punct">:</span>    <span class="syn-str">rgba(255,255,255,0.14)</span>   <span class="syn-cm">// stronger borders</span>
+
+<span class="syn-cm">Syntax Colors (Tokyo Night):</span>
+<span class="color-line"><span class="color-swatch" style="background:#9ECE6A"></span><span class="syn-prop">--a-green</span><span class="syn-punct">:</span>     <span class="syn-str">#9ECE6A</span>     <span class="syn-cm">// accent color, success states</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#7DCFFF"></span><span class="syn-prop">--a-cyan</span><span class="syn-punct">:</span>      <span class="syn-str">#7DCFFF</span>     <span class="syn-cm">// prompt color, JSON keys</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#7AA2F7"></span><span class="syn-prop">--a-blue</span><span class="syn-punct">:</span>      <span class="syn-str">#7AA2F7</span>     <span class="syn-cm">// loader "info" tags</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#BB9AF7"></span><span class="syn-prop">--a-purple</span><span class="syn-punct">:</span>    <span class="syn-str">#BB9AF7</span>     <span class="syn-cm">// prompt sigil, JSON numbers</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#FF9E64"></span><span class="syn-prop">--a-orange</span><span class="syn-punct">:</span>    <span class="syn-str">#FF9E64</span>     <span class="syn-cm">// path highlight, link strings</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#F7768E"></span><span class="syn-prop">--a-red</span><span class="syn-punct">:</span>       <span class="syn-str">#F7768E</span>     <span class="syn-cm">// flags, JSON booleans</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#E0AF68"></span><span class="syn-prop">--a-yellow</span><span class="syn-punct">:</span>    <span class="syn-str">#E0AF68</span>     <span class="syn-cm">// strings, loader "warn" tags</span></span></code></pre>
+
+      <h3 id="magazine-palette">Magazine Palette (Warm editorial)</h3>
+
+      <pre><code><span class="lang-label">css</span><span class="color-line"><span class="color-swatch" style="background:#EDE6D6"></span><span class="syn-prop">--paper</span><span class="syn-punct">:</span>       <span class="syn-str">#EDE6D6</span>     <span class="syn-cm">// warm cream paper background</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#E4DBC8"></span><span class="syn-prop">--paper-2</span><span class="syn-punct">:</span>     <span class="syn-str">#E4DBC8</span>     <span class="syn-cm">// slightly darker paper</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#D7CCB4"></span><span class="syn-prop">--paper-3</span><span class="syn-punct">:</span>     <span class="syn-str">#D7CCB4</span>     <span class="syn-cm">// ghost numeral color</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#141210"></span><span class="syn-prop">--ink</span><span class="syn-punct">:</span>         <span class="syn-str">#141210</span>     <span class="syn-cm">// deep brown-black text</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#221F1B"></span><span class="syn-prop">--ink-2</span><span class="syn-punct">:</span>       <span class="syn-str">#221F1B</span>     <span class="syn-cm">// slightly lighter ink</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#3B362E"></span><span class="syn-prop">--ink-soft</span><span class="syn-punct">:</span>    <span class="syn-str">#3B362E</span>     <span class="syn-cm">// body text</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#56504A"></span><span class="syn-prop">--ink-dim</span><span class="syn-punct">:</span>     <span class="syn-str">#56504A</span>     <span class="syn-cm">// secondary text</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#857E72"></span><span class="syn-prop">--ink-sub</span><span class="syn-punct">:</span>     <span class="syn-str">#857E72</span>     <span class="syn-cm">// meta labels, kickers</span></span>
+<span class="syn-prop">--rule</span><span class="syn-punct">:</span>        <span class="syn-str">rgba(20,18,16,0.22)</span>   <span class="syn-cm">// divider lines</span>
+<span class="syn-prop">--rule-2</span><span class="syn-punct">:</span>      <span class="syn-str">rgba(20,18,16,0.10)</span>   <span class="syn-cm">// subtle dividers</span>
+
+<span class="syn-cm">Accent:</span>
+<span class="color-line"><span class="color-swatch" style="background:#D9411E"></span><span class="syn-prop">--red</span><span class="syn-punct">:</span>         <span class="syn-str">#D9411E</span>     <span class="syn-cm">// vermillion accent</span></span>
+<span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#8A1F0F"></span><span class="syn-prop">--red-deep</span><span class="syn-punct">:</span>    <span class="syn-str">#8A1F0F</span>     <span class="syn-cm">// deep accent (dark hover)</span></span>
+<span class="syn-prop">--red-wash</span><span class="syn-punct">:</span>    <span class="syn-str">rgba(217,65,30,0.08)</span>  <span class="syn-cm">// hover highlight</span></code></pre>
+
+      <h3 id="loader-palette">Loader Palette</h3>
+
+      <pre><code><span class="lang-label">css</span><span class="color-line"><span class="color-swatch color-swatch--dark" style="background:#08090B"></span><span class="syn-prop">--bg</span><span class="syn-punct">:</span>          <span class="syn-str">#08090B</span>     <span class="syn-cm">// slightly cooler than terminal</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#E6E7E9"></span><span class="syn-prop">--fg</span><span class="syn-punct">:</span>          <span class="syn-str">#E6E7E9</span>     <span class="syn-cm">// same off-white as terminal</span></span>
+<span class="color-line"><span class="color-swatch" style="background:#E04A2F"></span><span class="syn-prop">--accent</span><span class="syn-punct">:</span>      <span class="syn-str">#E04A2F</span>     <span class="syn-cm">// vermillion (THE thread connecting all three)</span></span></code></pre>
+
+      <div class="highlight-block">
+        <strong>The vermillion accent (<code>#E04A2F</code> / <code>#D9411E</code>) is the single color thread that connects all three experiences.</strong> Terminal uses it for the magazine CTA and tab. Loader uses it for syntax highlighting and the progress glow. Magazine uses it for headlines, kickers, drop caps, and the entire accent system.
+      </div>
+
+      <hr>
+
+      <!-- ===== TYPOGRAPHY ===== -->
+      <h2 id="typography">Typography <span class="h2-rule"></span></h2>
+
+      <h3 id="type-terminal">Terminal Experience &mdash; Exact Font Stack</h3>
+
+      <ol>
+        <li>
+          <strong>JetBrains Mono</strong> (400, 500, 600) &mdash; Google Fonts
+          <ul>
+            <li>Primary monospace for all terminal text, code, CLI output, JSON syntax, labels, kickers, breadcrumb, status bar, keybinding hints, toolbar</li>
+            <li>Used at sizes: 9px (superscript tags), 10-11px (labels, badges, meta), 12-13px (body code, status), 14px (terminal body)</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Instrument Sans</strong> (400, 500, 600) &mdash; Google Fonts
+          <ul>
+            <li>Display sans-serif for editorial section headers</li>
+            <li>Hero title at <code>clamp(40px, 5vw, 76px)</code>, weight 500, letter-spacing -0.035em</li>
+            <li>Section titles at <code>clamp(40px, 5.2vw, 76px)</code></li>
+            <li>Body text at 15-22px in editorial sections</li>
+            <li>Contact closer at <code>clamp(44px, 6vw, 92px)</code></li>
+          </ul>
+        </li>
+        <li>
+          <strong>Instrument Serif</strong> (italic only, weight 400) &mdash; Google Fonts
+          <ul>
+            <li>Accent italic for key words: &ldquo;fast&rdquo;, &ldquo;quietly&rdquo;, &ldquo;inevitable&rdquo;, &ldquo;insanely&rdquo;</li>
+            <li>Case file numbers at 38px italic</li>
+            <li>Pull quote at <code>clamp(28px, 3vw, 42px)</code></li>
+            <li><code>.serif</code> utility class applied to accent words</li>
+            <li>Always italic, always the accent green color</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 id="type-magazine">Magazine Experience &mdash; Exact Font Stack</h3>
+
+      <ol>
+        <li>
+          <strong>Playfair Display</strong> (400, 500, 700, 900 + italic 400, 700, 900) &mdash; Google Fonts
+          <ul>
+            <li>Display serif for all headlines, monograms, drop caps, folio numbers</li>
+            <li>Cover name at <code>clamp(60px, 7.5vw, 120px)</code>, weight 900</li>
+            <li>Giant monogram &ldquo;S&rdquo; at <code>clamp(400px, 54vw, 820px)</code>, weight 900</li>
+            <li>Project numbers at <code>clamp(500px, 72vw, 1100px)</code>, weight 900, italic</li>
+            <li>About headline at <code>clamp(64px, 8.4vw, 140px)</code>, weight 900</li>
+            <li>Article headline at <code>clamp(60px, 7.8vw, 130px)</code>, weight 900</li>
+            <li>Drop caps at <code>clamp(140px, 14vw, 220px)</code> (about) and <code>clamp(120px, 12vw, 180px)</code> (articles)</li>
+            <li>Skills specimen: display tier at <code>clamp(22px, 2.6vw, 40px)</code>, italic display at <code>clamp(22px, 2.5vw, 38px)</code></li>
+            <li>Chrome folio: 17px italic</li>
+            <li>Mask title: <code>clamp(60px, 11vw, 160px)</code>, weight 900</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Space Grotesk</strong> (300, 400, 500, 600, 700) &mdash; Google Fonts
+          <ul>
+            <li>Body text at 12-14px, line-height 1.55-1.68</li>
+            <li>Sans-serif labels and descriptions</li>
+            <li>Skills specimen: sans-caps tier at <code>clamp(11px, 0.95vw, 15px)</code>, stamp tier at <code>clamp(10px, 0.85vw, 13px)</code></li>
+          </ul>
+        </li>
+        <li>
+          <strong>JetBrains Mono</strong> (400, 500) &mdash; Google Fonts
+          <ul>
+            <li>Kicker labels at 10-11px, letter-spacing 0.16-0.26em, uppercase</li>
+            <li>Meta text, navigation labels, footer text, section markers</li>
+            <li>Skills specimen: mono tier at <code>clamp(10px, 0.8vw, 13px)</code></li>
+            <li>Chrome navigation buttons at 10px</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 id="type-loader">Loader &mdash; Exact Font Stack</h3>
+
+      <ol>
+        <li>
+          <strong>JetBrains Mono</strong> (400, 500, 600) &mdash; Google Fonts
+          <ul>
+            <li>All build log text at 13px</li>
+            <li>Timestamps at 11px</li>
+            <li>Tags at 10px</li>
+            <li>Elapsed timer at 11px</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Playfair Display</strong> (900 + italic 400) &mdash; Google Fonts
+          <ul>
+            <li>&ldquo;Ready.&rdquo; / &ldquo;Welcome back.&rdquo; wipe word at <code>clamp(80px, 14vw, 220px)</code></li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr>
+
+      <!-- ===== ANIMATIONS ===== -->
+      <h2 id="animations">Animations and Effects &mdash; Complete Catalog <span class="h2-rule"></span></h2>
+
+      <!-- Anim 1 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">1</span> Terminal Boot Sequence <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Lines of terminal output type in sequentially &mdash; command prompt, &ldquo;compiling...&rdquo; message, ASCII art, key-value table, hero title, keybinding hints, blinking cursor.</div>
+        <div class="anim-how"><strong>How</strong>JavaScript <code>setTimeout</code> chain. Each <code>LINES</code> entry has a type (<code>raw</code>, <code>title</code>, <code>hint</code>) and a delay (120-500ms). Elements are <code>createElement</code>'d and appended to <code>#term-stream</code>. No CSS animation on the lines themselves &mdash; they just appear.</div>
+        <p><strong>Timing:</strong> Starts 350ms after page load. Total sequence ~2-3 seconds.</p>
+      </div>
+
+      <!-- Anim 2 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">2</span> Blinking Cursor <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>A solid block cursor that blinks on/off.</div>
+        <div class="anim-how"><strong>How</strong><code>@keyframes blink { 50% { opacity: 0; } }</code> with <code>animation: blink 1s steps(1) infinite</code>. Applied to <code>.caret</code> (9x1em block, colored <code>--a-ink</code>).</div>
+      </div>
+
+      <!-- Anim 3 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">3</span> Terminal Scanline Overlay <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Subtle horizontal scanlines over the terminal body creating a CRT-like effect.</div>
+        <div class="anim-how"><strong>How</strong><code>repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0, ... 1px, transparent 1px, transparent 3px)</code> on <code>.term-scanline</code> positioned absolute over the body, with <code>mix-blend-mode: overlay</code>.</div>
+      </div>
+
+      <!-- Anim 4 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">4</span> Tab Panel Cross-Fade <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Switching tabs (zsh, README, resume) produces a tiny fade-up.</div>
+        <div class="anim-how"><strong>How</strong><code>@keyframes term-in { from { opacity: 0; translateY(4px) } to { opacity: 1; translateY(0) } }</code> at 0.22s. Applied to <code>.term-panel</code> on display.</div>
+        <p><strong>Persistence:</strong> Active tab saved to <code>localStorage('term.tab')</code>.</p>
+      </div>
+
+      <!-- Anim 5 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">5</span> Resume Format Toggle <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Segmented .json/.pdf toggle inside the resume tab. Switches the visible view, breadcrumb filename, and action buttons.</div>
+        <div class="anim-how"><strong>How</strong>JS <code>setFormat(fmt)</code> function toggles <code>hidden</code> attribute on <code>.fmt-view</code> elements, updates <code>data-fmt</code> attribute on the panel (CSS uses <code>[data-fmt="json"] .fmt-only-pdf { display: none }</code> pattern), updates breadcrumb text. PDF <code>&lt;object&gt;</code> is lazily injected on first <code>.pdf</code> activation.</div>
+        <p><strong>Persistence:</strong> Format saved to <code>localStorage('resume.fmt')</code>.</p>
+      </div>
+
+      <!-- Anim 6 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">6</span> Scroll Reveal <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Editorial sections fade up as they scroll into view.</div>
+        <div class="anim-how"><strong>How</strong><code>.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--a-ease), transform .7s var(--a-ease); }</code> then <code>.reveal.is-visible { opacity: 1; transform: translateY(0); }</code>. <code>IntersectionObserver</code> with <code>threshold: 0.1, rootMargin: '0px 0px -60px 0px'</code> adds <code>is-visible</code> class and unobserves.</div>
+      </div>
+
+      <!-- Anim 7 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">7</span> Ticker / Marquee <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Continuous horizontal scrolling strip of achievement metrics below the about section.</div>
+        <div class="anim-how"><strong>How</strong><code>@keyframes scroll { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }</code> at 36s linear infinite. Content is duplicated in HTML for seamless loop.</div>
+      </div>
+
+      <!-- Anim 8 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">8</span> Floating Breadcrumb <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>A pill-shaped floating nav that appears when scrolling past the terminal hero.</div>
+        <div class="anim-how"><strong>How</strong><code>.crumb</code> is <code>position: fixed; top: 18px; left: 50%; transform: translateX(-50%)</code>. Default: <code>opacity: 0; pointer-events: none</code>. On scroll past 700px: <code>is-on</code> class with <code>opacity: 1; pointer-events: auto</code>. Has <code>backdrop-filter: blur(20px) saturate(160%)</code>.</div>
+        <p><strong>Live updates:</strong> <code>IntersectionObserver</code>-like scroll check updates the breadcrumb segment text to the current section's <code>data-crumb</code> value.</p>
+      </div>
+
+      <!-- Anim 9 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">9</span> npm run magic Easter Egg <code>index.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Typing &ldquo;npm run magic&rdquo; anywhere on the page triggers an ink-portal transition to the magazine.</div>
+        <div class="anim-how"><strong>How</strong>Global keydown listener accumulates a character buffer. When buffer matches &ldquo;npm run magic&rdquo;:</div>
+        <ol>
+          <li>A cream-colored <code>div</code> is appended with <code>transform: scale(0); border-radius: 50%</code></li>
+          <li>On next rAF: <code>transform: scale(3)</code> with 900ms cubic-bezier transition</li>
+          <li>&ldquo;magic.&rdquo; label fades in over 400ms (400ms delay)</li>
+          <li>After 1000ms: <code>window.location.href = 'loader.html?to=magazine'</code></li>
+        </ol>
+        <p><strong>Hint:</strong> When user types the first few characters, a small fixed hint appears at bottom-right showing <code>$ type npm run magic</code> for 2.2 seconds.</p>
+      </div>
+
+      <!-- Anim 10 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">10</span> Magazine Opening Mask <code>magazine.html</code> + <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>On load, a dark curtain splits open like a book, revealing the magazine.</div>
+        <div class="anim-how"><strong>How</strong><code>.mask</code> is <code>position: fixed; inset: 0; z-index: 200</code>. Contains two half-leaves (<code>.mask__leaf--l</code> and <code>--r</code>), each <code>width: 50%</code> with <code>background: var(--ink)</code>. Title text centered between them.</div>
+        <ul>
+          <li>400ms after window.load: <code>mask.classList.add('is-opening')</code> &mdash; <code>.mask__leaf</code> gets <code>transform: scaleX(0)</code> with <code>transition: transform 1.5s var(--ease-paper)</code>. Title gets <code>opacity: 0</code> with 0.6s transition.</li>
+          <li>At 2100ms: <code>mask.classList.add('is-gone')</code> &mdash; <code>display: none</code>.</li>
+        </ul>
+      </div>
+
+      <!-- Anim 11 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">11</span> Chrome Bars Fade-In <code>magazine.html</code> + <code>magazine.js</code></h4>
+        <div class="anim-what"><strong>What</strong>The fixed top and bottom navigation bars fade in after the mask opens.</div>
+        <div class="anim-how"><strong>How</strong><code>.chrome { opacity: 0; transition: opacity .6s var(--ease) .4s; mix-blend-mode: difference; }</code> then <code>.chrome.is-on { opacity: 1; }</code>. The <code>is-on</code> class is added at the same time as the mask opening (400ms after load).</div>
+      </div>
+
+      <!-- Anim 12 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">12</span> Horizontal Page Turn with Live Drag <code>magazine.js</code></h4>
+        <div class="anim-what"><strong>What</strong>The magazine is a horizontal pager. Users can wheel/drag/swipe to turn pages with a spring-snap feel.</div>
+        <div class="anim-how"><strong>How</strong></div>
+        <ul>
+          <li><strong>Track movement:</strong> <code>track.style.transform = translate3d(-progress * vw, 0, 0)</code> where <code>progress</code> is a continuous float.</li>
+          <li><strong>Wheel drag:</strong> Cancels any running spring animation. Maps wheel delta to progress change (1.4 factor for pixel mode). After 120ms of no wheel input, snaps to nearest page via <code>animateTo(Math.round(progress))</code>.</li>
+          <li><strong>Spring snap:</strong> <code>tick()</code> function runs on rAF. Each frame: <code>progress += (target - progress) * 0.16</code>. Stops when <code>|dist| &lt; 0.0008</code>. This is a critically-damped lerp &mdash; feels like paper settling.</li>
+          <li><strong>Per-page paper lift:</strong> The page currently being turned away gets <code>rotateY(up to -18deg)</code> on a <code>perspective(1800px)</code> with <code>transformOrigin: left center</code>, plus a growing <code>boxShadow</code>. Creates the illusion of a page lifting off the spine.</li>
+          <li><strong>Touch/drag:</strong> Same mechanics via touchstart/touchmove/touchend.</li>
+          <li><strong>Gutter clicks:</strong> Clicking in the rightmost 8% of the viewport leads to the next page. Leftmost 8% leads to the previous page.</li>
+          <li><strong>Keyboard:</strong> ArrowRight/PageDown/Space for next. ArrowLeft/PageUp for prev. Home for first. End for last. Escape navigates to <code>loader.html?to=terminal</code>.</li>
+          <li><strong>TOC clicks:</strong> Each <code>.ix__list li</code> clicks <code>animateTo(i)</code>.</li>
+        </ul>
+        <p><strong>Persistence:</strong> Current spread index saved to <code>localStorage('mag.idx')</code> and restored on load.</p>
+      </div>
+
+      <!-- Anim 13 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">13</span> Chrome Updates <code>magazine.js</code></h4>
+        <div class="anim-what"><strong>What</strong>The folio counter (&ldquo;01 / 12 - Cover&rdquo;) and progress bar update as pages turn.</div>
+        <div class="anim-how"><strong>How</strong><code>updateChrome()</code> reads <code>pages[idx].dataset.folio</code>, formats the folio HTML with colored current/total numbers, sets <code>progBar.style.width</code> to percentage, and toggles <code>is-on</code> class on nav buttons.</div>
+      </div>
+
+      <!-- Anim 14 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">14</span> Paper Grain Texture <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Subtle noise texture on every magazine page, simulating paper tooth.</div>
+        <div class="anim-how"><strong>How</strong>SVG <code>feTurbulence</code> filter inlined as a data URI in <code>background-image</code>. Two variants:</div>
+        <ul>
+          <li>Light pages (paper/cream/split): <code>baseFrequency: 0.95</code>, 2 octaves, <code>feColorMatrix</code> producing warm brown noise at 6% opacity, <code>mix-blend-mode: multiply</code>, overall <code>opacity: 0.7</code>.</li>
+          <li>Dark pages (ink/red): Same turbulence but producing warm white noise at 4% opacity, <code>opacity: 0.45</code>.</li>
+        </ul>
+        <p>Applied via <code>::before</code> pseudo-element covering the full page.</p>
+      </div>
+
+      <!-- Anim 15 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">15</span> Registration / Crop Marks <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Corner marks on every page &mdash; the kind a printer uses for alignment.</div>
+        <div class="anim-how"><strong>How</strong><code>::after</code> pseudo-element on <code>.page</code> with <code>inset: 22px</code>. Uses 8 <code>linear-gradient</code> backgrounds (2 per corner &mdash; one horizontal line, one vertical line) at 14px length, <code>opacity: 0.32</code>.</div>
+      </div>
+
+      <!-- Anim 16 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">16</span> Giant Monogram Numerals <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Enormous decorative letters/numbers that anchor key pages.</div>
+        <div class="anim-how"><strong>How</strong></div>
+        <ul>
+          <li>Cover: <code>.cover__monogram</code> &mdash; &ldquo;S&rdquo; at <code>clamp(400px, 54vw, 820px)</code>, position absolute, full opacity. <code>.cover__monogram--it</code> &mdash; italic &ldquo;s&rdquo; in vermillion, slightly smaller.</li>
+          <li>Contents: <code>.ix__folio-num</code> &mdash; &ldquo;02&rdquo; at <code>clamp(380px, 48vw, 700px)</code>, positioned behind the list, <code>opacity: 0.7</code>, colored <code>--paper-3</code>.</li>
+          <li>Projects: <code>.proj__num</code> &mdash; &ldquo;01&rdquo; through &ldquo;05&rdquo; at <code>clamp(500px, 72vw, 1100px)</code>, centered, <code>opacity: 0.06</code>. On ink-themed pages, paper-colored at 0.04 opacity.</li>
+          <li>Project hero overlay: <code>.proj__overlay-num</code> &mdash; smaller numeral at <code>clamp(120px, 16vw, 260px)</code> with <code>mix-blend-mode: difference</code>.</li>
+          <li>Q&amp;A ghost: <code>.close__dark::before</code> &mdash; &ldquo;Q&amp;A&rdquo; at <code>clamp(300px, 38vw, 520px)</code> at 4% opacity.</li>
+        </ul>
+      </div>
+
+      <!-- Anim 17 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">17</span> Loader Build Log Stream <code>loader.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Build log lines emit one by one with staggered timing, simulating a real build process.</div>
+        <div class="anim-how"><strong>How</strong><code>step(i)</code> function calls <code>emit()</code> to create a <code>.line</code> div, then schedules <code>step(i+1)</code> with a timeout. Delays vary by tag type: 110-230ms for general, 150-250ms for &ldquo;step&rdquo;, 220ms for &ldquo;ok&rdquo;, 260ms for &ldquo;deploy&rdquo;. Each line gets <code>@keyframes rise { to { opacity: 1; transform: none; } }</code> at 0.22s.</div>
+        <p><strong>Elapsed clock:</strong> <code>setInterval</code> at 60ms updates the elapsed time display.</p>
+        <p><strong>Completion:</strong> After all steps, a &ldquo;ready&rdquo; card appears (green checkmark + &ldquo;build complete&rdquo; + elapsed time). After 900ms, the wipe starts. After another 650ms, <code>location.replace(dest)</code>.</p>
+      </div>
+
+      <!-- Anim 18 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">18</span> Loader Curtain Wipe <code>loader.html</code></h4>
+        <div class="anim-what"><strong>What</strong>Full-screen color slide-up that transitions to the destination.</div>
+        <div class="anim-how"><strong>How</strong><code>.wipe { transform: translateY(100%); transition: transform 650ms cubic-bezier(0.65, 0.01, 0.3, 1); }</code> then <code>.wipe.is-in { transform: translateY(0); }</code>. Contains <code>.wipe__huge</code> text (&ldquo;Ready.&rdquo; for magazine, &ldquo;Welcome back.&rdquo; for terminal) that fades in with 0.4s delay.</div>
+        <p><strong>Theme:</strong> <code>body.to-magazine .wipe { background: #EFE8DC; }</code> (cream). Default is dark.</p>
+      </div>
+
+      <!-- Anim 19 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">19</span> Content List Hover <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>TOC items indent and highlight on hover.</div>
+        <div class="anim-how"><strong>How</strong><code>.ix__list li:hover { padding-left: 8px; background: var(--red-wash); }</code> with 0.25s transitions. Number and title color shift to <code>--red</code>.</div>
+      </div>
+
+      <!-- Anim 20 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">20</span> Contact Link Hover <code>styles-a.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Contact cards lift slightly and glow green on hover.</div>
+        <div class="anim-how"><strong>How</strong><code>transform: translateY(-1px); background: rgba(158,206,106,0.06); border-color: rgba(158,206,106,0.35)</code>. Arrow icon translates <code>(3px, -3px)</code> and turns green.</div>
+      </div>
+
+      <!-- Anim 21 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">21</span> Magazine CTA Cover Tilt <code>index.html</code> inline style</h4>
+        <div class="anim-what"><strong>What</strong>The miniature magazine cover in the CTA section slightly rotates on hover.</div>
+        <div class="anim-how"><strong>How</strong>Default: <code>transform: rotate(-3deg)</code>. On hover: <code>rotate(-1deg) scale(1.02)</code> with 0.4s cubic-bezier transition.</div>
+      </div>
+
+      <!-- Anim 22 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">22</span> Magazine CTA Button Lift <code>index.html</code> inline style</h4>
+        <div class="anim-what"><strong>What</strong>The &ldquo;Open the Magazine&rdquo; button lifts and intensifies its shadow.</div>
+        <div class="anim-how"><strong>How</strong><code>transform: translateY(-1px); background: #EF5B40; box-shadow: 0 12px 30px -8px rgba(224,74,47,0.7)</code>.</div>
+      </div>
+
+      <!-- Anim 23 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">23</span> Skills Specimen Hover <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Individual skill labels shift to vermillion on hover. Mono-styled tags switch to vermillion background.</div>
+        <div class="anim-how"><strong>How</strong><code>.spec__line span:hover { color: var(--red); }</code> and <code>.s-mono:hover { background: var(--red); }</code>.</div>
+      </div>
+
+      <!-- Anim 24 -->
+      <div class="anim-card">
+        <h4><span class="anim-label">24</span> Close Section Contact Links Hover <code>magazine.css</code></h4>
+        <div class="anim-what"><strong>What</strong>Contact links indent on hover, label turns vermillion.</div>
+        <div class="anim-how"><strong>How</strong><code>.close__links a:hover { padding-left: 10px; }</code> and <code>.close__links a:hover b { color: var(--red); }</code>.</div>
+      </div>
+
+      <hr>
+
+      <!-- ===== MAGAZINE SPREAD STRUCTURE ===== -->
+      <h2 id="magazine-spreads">Magazine Spread Structure (12 pages) <span class="h2-rule"></span></h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Spread</th><th>Theme</th><th>Key Visual Element</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Cover</td><td>paper (cream)</td><td>Giant &ldquo;S&rdquo; monogram + bleed photo right half + sells column overlay</td></tr>
+            <tr><td>02</td><td>Contents</td><td>paper</td><td>&ldquo;02&rdquo; ghost numeral + 2-column 12-item index + masthead signature</td></tr>
+            <tr><td>03</td><td>About Me</td><td>paper</td><td>Drop cap &ldquo;I&rdquo; at 220px + 2-column body + tall portrait photo right</td></tr>
+            <tr><td>04</td><td>Project 1 &mdash; Sports AI Highlights</td><td>paper</td><td>Giant &ldquo;01&rdquo; ghost + full-bleed hero right + inset shot</td></tr>
+            <tr><td>05</td><td>Project 2 &mdash; AI Studio for Creators</td><td>ink (dark)</td><td>Giant &ldquo;02&rdquo; ghost (light) + full-bleed hero right</td></tr>
+            <tr><td>06</td><td>Project 3 &mdash; Dynamic Sports Chatbot</td><td>paper</td><td>Giant &ldquo;03&rdquo; ghost + full-bleed hero right</td></tr>
+            <tr><td>07</td><td>Project 4 &mdash; Epharma Marketplace</td><td>paper</td><td>Giant &ldquo;04&rdquo; ghost + full-bleed hero right</td></tr>
+            <tr><td>08</td><td>Project 5 &mdash; AI Resume Builder</td><td>ink (dark)</td><td>Giant &ldquo;05&rdquo; ghost (light) + full-bleed hero right</td></tr>
+            <tr><td>09</td><td>Skills &mdash; Type Specimen Sheet</td><td>paper</td><td>5 specimen rows, each skill set in unique typographic treatment</td></tr>
+            <tr><td>10</td><td>Article 1 &mdash; Module Federation</td><td>paper</td><td>Drop cap &ldquo;M&rdquo; + 2-column body + pull-quote block + photo right</td></tr>
+            <tr><td>11</td><td>Article 2 &mdash; Core Web Vitals</td><td>paper</td><td>Drop cap &ldquo;T&rdquo; + 2-column body + pull-quote block + photo right</td></tr>
+            <tr><td>12</td><td>Q&amp;A + Contact</td><td>split (ink left, paper right)</td><td>Ghost &ldquo;Q&amp;A&rdquo; left + 6 Q&amp;A pairs + contact links + resume download</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr>
+
+      <!-- ===== TERMINAL SECTION STRUCTURE ===== -->
+      <h2 id="terminal-sections">Terminal Section Structure <span class="h2-rule"></span></h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Section</th><th>ID</th><th>Content</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Terminal Boot</td><td><code>#boot</code></td><td>Terminal window with 3 tabs, boot sequence, ASCII art, hero title</td></tr>
+            <tr><td>About / Lede</td><td><code>#about</code></td><td>Editorial header + ticker marquee + 4 key-value stats</td></tr>
+            <tr><td>Work</td><td><code>#work</code></td><td>4 case files (AI video, perf rescue, module federation, Playwright) + pull quote</td></tr>
+            <tr><td>Experience</td><td><code>#experience</code></td><td>3 timeline entries (SpectatrAI, Alpha BI, Braynix AI)</td></tr>
+            <tr><td>Contact</td><td><code>#contact</code></td><td>Terminal prompt + closer headline + 4 contact links</td></tr>
+            <tr><td>Magazine CTA</td><td><code>#magazine-cta</code></td><td>CTA section with mini magazine cover + &ldquo;Open the Magazine&rdquo; button</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr>
+
+      <!-- ===== NEXT.JS ARCHITECTURE ===== -->
+      <h2 id="nextjs-arch">Proposed Next.js Implementation Architecture <span class="h2-rule"></span></h2>
+
+      <h3 id="styling-strategy">Styling Strategy</h3>
+
+      <h4>Recommendation: CSS Modules per component + one global design-tokens file + one global reset.</h4>
+
+      <p><strong>Why this is the right call:</strong></p>
+      <ul>
+        <li>The two experiences (terminal vs magazine) have completely separate design languages &mdash; different palettes, different fonts, different spacing scales. They share almost nothing visually except the vermillion accent.</li>
+        <li>CSS Modules give us per-component scoping without the overhead of CSS-in-JS runtime, which matters for a performance-conscious portfolio.</li>
+        <li>A single <code>tokens.css</code> file with CSS custom properties preserves the existing design-token architecture that both experiences already use (<code>:root</code> variables).</li>
+        <li>This matches what the best frontend teams ship: Vercel's site uses CSS Modules. Linear's site uses CSS Modules. Stripe's docs use a similar pattern.</li>
+      </ul>
+
+      <p><strong>Structure:</strong></p>
+
+      <div class="folder-tree"><span class="ft-dir">styles/</span>
+  <span class="ft-file">globals.css</span>          <span class="ft-comment">-- Reset, base HTML, scrollbar styles, ::selection</span>
+  <span class="ft-file">tokens.css</span>           <span class="ft-comment">-- All CSS custom properties (both palettes)</span>
+  <span class="ft-file">fonts.css</span>            <span class="ft-comment">-- @font-face declarations or Google Fonts imports</span></div>
+
+      <p>Each component gets a co-located <code>.module.css</code> file. The <code>mag-cta</code> section in index.html currently uses inline <code>&lt;style&gt;</code> &mdash; extract to its own module.</p>
+
+      <h3 id="component-structure">Component Structure</h3>
+
+      <div class="folder-tree"><span class="ft-dir">components/</span>
+  <span class="ft-dir">terminal/</span>
+    <span class="ft-file">TerminalWindow.tsx</span>        <span class="ft-comment">-- The chrome + tabs + body container</span>
+    <span class="ft-file">TerminalBoot.tsx</span>           <span class="ft-comment">-- Boot sequence animation (#term-stream)</span>
+    <span class="ft-file">TerminalTabs.tsx</span>           <span class="ft-comment">-- Tab bar with switching logic</span>
+    <span class="ft-dir">panels/</span>
+      <span class="ft-file">ZshPanel.tsx</span>             <span class="ft-comment">-- Boot sequence panel</span>
+      <span class="ft-file">ReadmePanel.tsx</span>          <span class="ft-comment">-- Rendered README markdown</span>
+      <span class="ft-file">ResumePanel.tsx</span>          <span class="ft-comment">-- JSON/PDF toggle + content</span>
+    <span class="ft-file">StatusBar.tsx</span>               <span class="ft-comment">-- Bottom status strip</span>
+
+  <span class="ft-dir">magazine/</span>
+    <span class="ft-file">MagazineShell.tsx</span>          <span class="ft-comment">-- &lt;main class="book"&gt; + track + chrome</span>
+    <span class="ft-file">OpeningMask.tsx</span>             <span class="ft-comment">-- Split-leaf opening animation</span>
+    <span class="ft-file">ChromeBar.tsx</span>               <span class="ft-comment">-- Fixed top + bottom bars (nav, folio, progress)</span>
+    <span class="ft-dir">spreads/</span>
+      <span class="ft-file">CoverSpread.tsx</span>
+      <span class="ft-file">ContentsSpread.tsx</span>
+      <span class="ft-file">AboutSpread.tsx</span>
+      <span class="ft-file">ProjectSpread.tsx</span>         <span class="ft-comment">-- Reusable for all 5 projects (data-driven)</span>
+      <span class="ft-file">SkillsSpread.tsx</span>
+      <span class="ft-file">ArticleSpread.tsx</span>         <span class="ft-comment">-- Reusable for both articles (data-driven)</span>
+      <span class="ft-file">CloseSpread.tsx</span>           <span class="ft-comment">-- Q&amp;A + Contact</span>
+    <span class="ft-file">HorizontalPager.tsx</span>        <span class="ft-comment">-- The scroll/drag/snap engine (custom hook)</span>
+
+  <span class="ft-dir">loader/</span>
+    <span class="ft-file">BuildLogLoader.tsx</span>         <span class="ft-comment">-- Full-screen loader with build log stream</span>
+
+  <span class="ft-dir">shared/</span>
+    <span class="ft-file">Breadcrumb.tsx</span>             <span class="ft-comment">-- Floating breadcrumb (terminal page)</span>
+    <span class="ft-file">MagazineCTA.tsx</span>            <span class="ft-comment">-- CTA section on terminal page</span>
+
+  <span class="ft-dir">layout/</span>
+    <span class="ft-file">TerminalLayout.tsx</span>         <span class="ft-comment">-- Layout wrapper for terminal pages</span>
+    <span class="ft-file">MagazineLayout.tsx</span>         <span class="ft-comment">-- Layout wrapper for magazine pages</span></div>
+
+      <h3 id="animation-approach">Animation Approach</h3>
+
+      <h4>Recommendation: Pure CSS transitions + vanilla JS hooks via <code>useEffect</code>. No animation libraries.</h4>
+
+      <p><strong>Why:</strong></p>
+      <ul>
+        <li>The existing design achieves everything with CSS transitions, CSS keyframes, and light JS (<code>requestAnimationFrame</code> for the pager, <code>IntersectionObserver</code> for reveals, <code>setTimeout</code> chains for the boot sequence).</li>
+        <li>Adding Framer Motion or GSAP would be overkill and increase bundle size for a portfolio that needs to feel fast.</li>
+        <li>The one complex animation (horizontal pager) is 179 lines of vanilla JS &mdash; perfectly suited to a custom React hook (<code>useHorizontalPager</code>).</li>
+      </ul>
+
+      <p><strong>Implementation plan:</strong></p>
+      <ul>
+        <li>Boot sequence: <code>useEffect</code> with <code>setTimeout</code> chain and refs</li>
+        <li>Scroll reveals: Custom <code>useScrollReveal</code> hook wrapping <code>IntersectionObserver</code></li>
+        <li>Ticker: Pure CSS animation</li>
+        <li>Horizontal pager: Custom <code>useHorizontalPager</code> hook (port <code>magazine.js</code> logic)</li>
+        <li>Opening mask: CSS transitions triggered by state</li>
+        <li>Loader stream: <code>useEffect</code> with <code>setTimeout</code> chain and state updates</li>
+        <li><code>npm run magic</code>: Custom <code>useKonamiCode</code> hook (keyboard sequence listener)</li>
+      </ul>
+
+      <h3 id="folder-structure">Folder / File Structure</h3>
+
+      <div class="folder-tree"><span class="ft-dir">portfolio/</span>
+  <span class="ft-dir">public/</span>
+    <span class="ft-file">resume.pdf</span>
+
+  <span class="ft-dir">src/</span>
+    <span class="ft-dir">app/</span>
+      <span class="ft-file">layout.tsx</span>              <span class="ft-comment">-- Root layout (fonts, metadata)</span>
+      <span class="ft-file">page.tsx</span>                <span class="ft-comment">-- Terminal landing page</span>
+      <span class="ft-dir">magazine/</span>
+        <span class="ft-file">page.tsx</span>              <span class="ft-comment">-- Magazine page</span>
+      <span class="ft-dir">loader/</span>
+        <span class="ft-file">page.tsx</span>              <span class="ft-comment">-- Loader/transition page</span>
+
+    <span class="ft-dir">components/</span>
+      <span class="ft-dir">terminal/</span>               <span class="ft-comment">-- (as above)</span>
+      <span class="ft-dir">magazine/</span>               <span class="ft-comment">-- (as above)</span>
+      <span class="ft-dir">loader/</span>                 <span class="ft-comment">-- (as above)</span>
+      <span class="ft-dir">shared/</span>                 <span class="ft-comment">-- (as above)</span>
+
+    <span class="ft-dir">data/</span>
+      <span class="ft-file">resume.ts</span>               <span class="ft-comment">-- Resume JSON object (typed)</span>
+      <span class="ft-file">projects.ts</span>             <span class="ft-comment">-- Project data for magazine spreads</span>
+      <span class="ft-file">articles.ts</span>             <span class="ft-comment">-- Article data for magazine spreads</span>
+      <span class="ft-file">skills.ts</span>               <span class="ft-comment">-- Skills data for specimen sheet</span>
+
+    <span class="ft-dir">hooks/</span>
+      <span class="ft-file">useHorizontalPager.ts</span>   <span class="ft-comment">-- Magazine pager logic</span>
+      <span class="ft-file">useScrollReveal.ts</span>      <span class="ft-comment">-- IntersectionObserver reveal</span>
+      <span class="ft-file">useBootSequence.ts</span>      <span class="ft-comment">-- Terminal boot animation</span>
+      <span class="ft-file">useKonamiCode.ts</span>        <span class="ft-comment">-- "npm run magic" listener</span>
+      <span class="ft-file">useLocalStorage.ts</span>      <span class="ft-comment">-- Typed localStorage persistence</span>
+
+    <span class="ft-dir">styles/</span>
+      <span class="ft-file">globals.css</span>
+      <span class="ft-file">tokens.css</span>
+      <span class="ft-file">fonts.css</span>
+
+    <span class="ft-dir">types/</span>
+      <span class="ft-file">resume.ts</span>               <span class="ft-comment">-- Resume type definitions</span>
+      <span class="ft-file">project.ts</span>              <span class="ft-comment">-- Project type definitions</span>
+      <span class="ft-file">spread.ts</span>               <span class="ft-comment">-- Spread/page type definitions</span>
+
+  <span class="ft-file">next.config.ts</span>
+  <span class="ft-file">tsconfig.json</span>
+  <span class="ft-file">package.json</span>
+  <span class="ft-file">DESIGN_ANALYSIS.md</span></div>
+
+      <h3 id="typescript-practices">TypeScript Practices</h3>
+
+      <ul>
+        <li>Strict mode enabled (<code>"strict": true</code> in tsconfig)</li>
+        <li>All data objects (resume, projects, articles, skills) defined with explicit interfaces/types in <code>src/types/</code></li>
+        <li>Component props typed with interfaces, not inline <code>{ }</code> types</li>
+        <li>Event handlers properly typed (<code>React.MouseEvent&lt;HTMLAnchorElement&gt;</code>, etc.)</li>
+        <li>No <code>any</code> types anywhere</li>
+        <li><code>as const</code> assertions for constant data arrays</li>
+        <li>Discriminated unions for spread/page types where relevant</li>
+      </ul>
+
+      <h3 id="seo-a11y-perf">SEO, Semantics, Accessibility, Performance</h3>
+
+      <h4>SEO</h4>
+      <ul>
+        <li>Next.js Metadata API for title, description, Open Graph, Twitter cards per page</li>
+        <li>Semantic HTML: <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;dl&gt;</code>/<code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code>, <code>&lt;blockquote&gt;</code></li>
+        <li>Structured data (JSON-LD) for Person schema</li>
+        <li><code>robots.txt</code> and <code>sitemap.xml</code> via Next.js conventions</li>
+      </ul>
+
+      <h4>Accessibility</h4>
+      <ul>
+        <li><code>aria-hidden="true"</code> on decorative elements (monograms, crop marks, scanlines)</li>
+        <li><code>aria-label</code> on interactive elements without visible text</li>
+        <li><code>role="tablist"</code> / <code>role="tab"</code> / <code>role="tabpanel"</code> for terminal tabs and resume format toggle</li>
+        <li>Keyboard navigation already built into the magazine pager (arrows, space, home, end, escape)</li>
+        <li><code>prefers-reduced-motion</code> media query to disable animations for users who prefer it</li>
+        <li>Focus management when switching tabs</li>
+        <li>Sufficient color contrast (both palettes already pass &mdash; cream/ink and dark/light)</li>
+      </ul>
+
+      <h4>Performance</h4>
+      <ul>
+        <li><code>next/font</code> for font loading (avoids FOUT, self-hosts)</li>
+        <li>Images: <code>next/image</code> with proper <code>sizes</code>, <code>priority</code> for above-fold, lazy loading for below-fold</li>
+        <li>Magazine images are from Unsplash (placeholders) &mdash; will be replaced with optimized local assets</li>
+        <li>Code-split by route: terminal, magazine, and loader are separate pages</li>
+        <li>The magazine pager uses <code>will-change: transform</code> on the track and <code>backface-visibility: hidden</code> on pages</li>
+        <li><code>overscroll-behavior: none</code> on the magazine body prevents scroll chaining</li>
+        <li>No external JS libraries needed</li>
+      </ul>
+
+      <hr>
+
+      <!-- ===== FURTHER SUGGESTIONS ===== -->
+      <h2 id="suggestions">Further Suggestions <span class="h2-rule"></span></h2>
+
+      <ol>
+        <li><strong>Replace Unsplash placeholder images</strong> with real project screenshots before launch. Every <code>&lt;img&gt;</code> in the magazine is clearly labeled by spread.</li>
+        <li><strong>Consider <code>next/font</code></strong> for self-hosting fonts instead of Google Fonts CDN &mdash; eliminates a render-blocking external request and improves LCP.</li>
+        <li><strong>Add <code>prefers-reduced-motion</code></strong> media queries. The existing design does not have them. Users with motion sensitivity should get a static version of the boot sequence, no ticker animation, and instant page snaps instead of spring physics.</li>
+        <li><strong>Consider a <code>prefers-color-scheme</code> awareness</strong> &mdash; not to change the terminal's dark theme (that is intentional), but to ensure the magazine's light theme does not flash white on a dark-mode OS. The loader transition handles this naturally.</li>
+        <li><strong>The magazine's responsive breakpoint</strong> (<code>@media max-width: 900px</code>) converts all grids to single-column. This works but the magazine metaphor breaks on mobile &mdash; consider whether mobile users should get the terminal experience only, with a &ldquo;view on desktop&rdquo; note for the magazine.</li>
+        <li><strong>PDF resume embed</strong> may not work on iOS Safari. The fallback card is already built, but verify it renders correctly in the Next.js version.</li>
+        <li><strong>The loader's step content</strong> references &ldquo;9 spreads&rdquo; (from the v1 magazine), but the current magazine has 12 spreads. Update the loader's <code>CFG.magazine.steps</code> array to match.</li>
+      </ol>
+
+      <hr>
+
+      <!-- ===== PHASED IMPLEMENTATION PLAN ===== -->
+      <h2 id="phased-plan">Phased Implementation Plan <span class="h2-rule"></span></h2>
+
+      <div class="phase-card">
+        <h3>Phase 1 &mdash; Design System Foundation</h3>
+        <ul>
+          <li>Set up Next.js project with TypeScript strict mode</li>
+          <li>Configure <code>next/font</code> with all four font families</li>
+          <li>Create <code>tokens.css</code> with both palettes (terminal + magazine)</li>
+          <li>Create <code>globals.css</code> with reset and base styles</li>
+          <li>Set up the folder structure</li>
+          <li>Define TypeScript interfaces for all data types</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 2 &mdash; Terminal Experience</h3>
+        <ul>
+          <li>Build <code>TerminalWindow</code> component with chrome, tabs, body</li>
+          <li>Implement boot sequence with <code>useBootSequence</code> hook</li>
+          <li>Build README panel with markdown-styled content</li>
+          <li>Build Resume panel with JSON renderer and PDF embed + format toggle</li>
+          <li>Build editorial sections (About, Work, Experience, Contact)</li>
+          <li>Implement scroll reveal, floating breadcrumb, ticker</li>
+          <li>Wire up keyboard navigation and <code>npm run magic</code> easter egg</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 3 &mdash; Magazine Experience</h3>
+        <ul>
+          <li>Build <code>MagazineShell</code> with track layout</li>
+          <li>Implement <code>useHorizontalPager</code> hook (port magazine.js)</li>
+          <li>Build <code>OpeningMask</code> component</li>
+          <li>Build <code>ChromeBar</code> (top + bottom)</li>
+          <li>Build each spread component: Cover, Contents, About, Project (x5), Skills, Article (x2), Close</li>
+          <li>Wire up nav dots, folio counter, progress bar, keyboard nav, TOC clicks</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 4 &mdash; Loader Transition</h3>
+        <ul>
+          <li>Build <code>BuildLogLoader</code> component</li>
+          <li>Implement streaming log effect with <code>useEffect</code></li>
+          <li>Implement curtain wipe animation</li>
+          <li>Wire up <code>?to=</code> query parameter routing</li>
+          <li>ESC key cancellation</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 5 &mdash; Integration and Polish</h3>
+        <ul>
+          <li>Connect all three experiences via Next.js routing</li>
+          <li>Test navigation flow: terminal to loader to magazine to loader to terminal</li>
+          <li>Implement localStorage persistence (tab, resume format, magazine spread)</li>
+          <li>SEO: metadata, Open Graph, structured data</li>
+          <li>Accessibility audit</li>
+          <li>Performance audit (Lighthouse, CWV)</li>
+          <li>Replace placeholder images with real ones</li>
+          <li>Cross-browser testing</li>
+          <li>Mobile responsive testing</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 6 &mdash; Deployment</h3>
+        <ul>
+          <li>Configure for Vercel deployment</li>
+          <li>Set up custom domain if applicable</li>
+          <li>Final QA pass</li>
+        </ul>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Back to top -->
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</a>
+
+  <!-- ===== MINIMAL JS ===== -->
+  <script>
+    (function () {
+      // --- TOC toggle (mobile) ---
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.getElementById('tocToggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('is-open');
+          toggle.textContent = sidebar.classList.contains('is-open') ? 'Close' : 'TOC';
+        });
+      }
+
+      // Close sidebar when a link is clicked (mobile)
+      const tocLinks = document.querySelectorAll('.toc-list a');
+      tocLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth <= 960) {
+            sidebar.classList.remove('is-open');
+            toggle.textContent = 'TOC';
+          }
+        });
+      });
+
+      // --- Active TOC state ---
+      const sections = [];
+      const linkMap = {};
+
+      tocLinks.forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          var id = href.slice(1);
+          var el = document.getElementById(id);
+          if (el) {
+            sections.push({ id: id, el: el });
+            linkMap[id] = link;
+          }
+        }
+      });
+
+      function updateActive() {
+        var scrollY = window.scrollY + 120;
+        var current = null;
+
+        for (var i = sections.length - 1; i >= 0; i--) {
+          if (sections[i].el.offsetTop <= scrollY) {
+            current = sections[i].id;
+            break;
+          }
+        }
+
+        tocLinks.forEach(function (l) { l.classList.remove('active'); });
+        if (current && linkMap[current]) {
+          linkMap[current].classList.add('active');
+        }
+      }
+
+      // --- Back to top ---
+      var backToTop = document.getElementById('backToTop');
+
+      function updateBackToTop() {
+        if (window.scrollY > 400) {
+          backToTop.classList.add('is-visible');
+        } else {
+          backToTop.classList.remove('is-visible');
+        }
+      }
+
+      // Throttled scroll handler
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            updateActive();
+            updateBackToTop();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // Initial state
+      updateActive();
+      updateBackToTop();
+    })();
+  </script>
+</body>
+</html>
